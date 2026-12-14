@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -38 410 206" width="410" height="206">
+  <!-- HAN 로고 : 디자인 툴에서 '선택된' HAN -->
+  <!-- 움직임: 포인터가 들어와 딸깍 → 테두리가 그려지고 → 손잡이가 톡 -->
+  <style>
+    .box { stroke-dasharray:1015; stroke-dashoffset:1015; animation:draw 1s .8s ease forwards; }
+    .handle rect { transform-box:fill-box; transform-origin:center; transform:scale(0); animation:pop .35s cubic-bezier(.3,1.6,.6,1) forwards; }
+    .handle rect:nth-child(1){animation-delay:1.6s} .handle rect:nth-child(2){animation-delay:1.68s}
+    .handle rect:nth-child(3){animation-delay:1.76s} .handle rect:nth-child(4){animation-delay:1.84s}
+    .pointer { opacity:0; animation:come .6s ease forwards, click .25s .7s ease; }
+    @keyframes draw { to { stroke-dashoffset:0; } }
+    @keyframes pop  { to { transform:scale(1); } }
+    @keyframes come  { from { opacity:0; transform:translate(370px,170px) scale(1.25); } to { opacity:1; transform:translate(331.4px,132px) scale(1.25); } }
+    @keyframes click { 50% { transform:translate(331.4px,132px) scale(1.05); } }
+  </style>
+  <!-- 글자 H A N (Poppins ExtraBold 모양을 도형으로 바꾼 것) -->
+  <g fill="#ffffff">
+    <path d="M89.5 0L89.5 100L61.7 100L61.7 59.9L27.8 59.9L27.8 100L0 100L0 0L27.8 0L27.8 37.6L61.7 37.6L61.7 0Z"/>
+    <path fill-rule="evenodd" d="M165.8 83.7L130.4 83.7L125 100L95.7 100L132.2 0L164.3 0L200.6 100L171.2 100ZM158.9 62.4L148.1 30.1L137.4 62.4Z"/>
+    <path d="M299.4 100L271.6 100L234.6 44.1L234.6 100L206.8 100L206.8 0L234.6 0L271.6 56.6L271.6 0L299.4 0Z"/>
+  </g>
+  <!-- 선택 테두리 -->
+  <rect class="box" x="-28" y="-26" width="355.4" height="152" fill="none" stroke="#c6f432" stroke-width="2.5"/>
+  <!-- 모서리 손잡이 4개 -->
+  <g class="handle" fill="#0c0d0b" stroke="#c6f432" stroke-width="2.5">
+    <rect x="-34" y="-32" width="12" height="12"/><rect x="321.4" y="-32" width="12" height="12"/>
+    <rect x="-34" y="120" width="12" height="12"/><rect x="321.4" y="120" width="12" height="12"/>
+  </g>
+  <!-- 손잡이를 잡은 마우스 포인터 -->
+  <path class="pointer" transform="translate(331.4 132) scale(1.25)" d="M0 0V26L7 20L12 31L17 29L12 18H21Z" fill="#c6f432" stroke="#0c0d0b" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About us | FEAR &amp; GREED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== 1. 헤더 ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index-kr.html" class="logo"><img src="images/logo-white.png" alt="FEAR & GREED"></a>
+      <nav class="menu">
+        <a href="aboutus-kr.html" class="active">About us</a>
+        <a href="expertise-kr.html">Expertise</a>
+        <a href="professionals-kr.html">Professionals</a>
+        <a href="contact-kr.html">Contact</a>
+      </nav>
+      <div class="lang">
+        <a href="aboutus.html">EN</a>
+        <a href="aboutus-kr.html" class="on">KR</a>
+      </div>
+      <!-- 모바일 메뉴 버튼 (☰) -->
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <!-- ==================== 2. 상단 배경 ==================== -->
+  <section class="page-hero" id="top">
+    <div class="page-hero-bg bg-about"></div>
+    <div class="container">
+      <h1>About us</h1>
+      <p>" <span class="gold">법률 자문, 지식재산, 세무, 부동산</span> 분야의<br>전문 컨설팅 서비스를 제공합니다 "</p>
+    </div>
+  </section>
+
+
+  <!-- ==================== 3. 회사 소개 ==================== -->
+  <section class="about-page">
+    <div class="container">
+      <div class="text">
+        <p class="reveal">저희 FEAR &amp; GREED는 <b>변호사, 변리사, 세무사 및 공인중개사 등 각 분야의 전문가로 이루어진 컨설팅 그룹</b>으로, 크립토 및 NFT 프로젝트에 필요한 해외 법인 설립과 펀딩, 커뮤니티 관리, 엑싯플랜 등의 절차에서 <b>적절한 브릿징 및 전략 컨설팅</b>을 제공하고 있습니다.</p>
+        <p class="reveal">나아가 저희는 스타트업 회사가 운영하면서 발생할 수 있는 사업 개발 및 투자, Risk Management 등에 관한 <b>전략적 파트너의 역할</b>을 수행합니다.</p>
+        <p class="reveal">F&amp;G의 가치 제안은 간단합니다. 급변하는 가상자산 시장에서 <b>전문 인력으로 구성된 팀이 문제점을 진단하고, 차별화 된 솔루션을 제공</b>하여 프로젝트의 성공적인 거래소 상장을 지원합니다. 또한, 스타트업 및 벤처 기업의 사업 개발과 투자 전략을 수립하여 <b>지속가능한 경영과 더불어 사업 목표를 이룰 수 있도록</b> 함께 하겠습니다.</p>
+      </div>
+
+      <!-- 리더 (서명) -->
+      <div class="leaders">
+        <div class="leader reveal">
+          <span class="leader-role">CEO</span>
+          <div><h3>AJ Park</h3><p>Attorney at law</p></div>
+          <img src="images/sign-ceo.png" alt="AJ Park 서명" class="sign">
+        </div>
+        <div class="leader reveal delay-1">
+          <span class="leader-role">COO</span>
+          <div><h3>Yongji Kim</h3><p>Patent Attorney</p></div>
+          <img src="images/sign-coo.png" alt="Yongji Kim 서명" class="sign">
+        </div>
+        <div class="leader reveal delay-2">
+          <span class="leader-role">CFO</span>
+          <div><h3>MS Jo</h3><p>Taxation Accountant</p></div>
+          <img src="images/sign-cfo.png" alt="MS Jo 서명" class="sign">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 4. 푸터 ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <img src="images/symbol.png" alt="F&G" class="footer-logo">
+        <div class="footer-text">
+          <p>FEAR &amp; GREED Consulting Group. Co</p>
+          <p>Head Office - 서울특별시 논현로 124길 5, 1층, 06105</p>
+          <p>Branch Office - 서울특별시 강남구 테헤란로 152, GFC 41층, 06236</p>
+          <p>TEL : 02-548-9110</p>
+          <p>FAX : 070-4758-8450</p>
+          <p>E-MAIL : info@fnglaw.io</p>
+        </div>
+        <a href="#top" class="top-btn">↑<br>TOP</a>
+      </div>
+      <p class="copyright">Copyright 2022 by FEAR &amp; GREED. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ==================== 5. 연락 버튼 + 팝업 ==================== -->
+  <a href="#popup" class="float-btn"><img src="images/icon-contact.png" alt="Contact us"></a>
+
+  <div class="popup" id="popup">
+    <div class="popup-box">
+      <a href="#close" class="popup-close">×</a>
+      <h3>Contact us</h3>
+      <form action="mailto:info@fnglaw.io" method="post" enctype="text/plain">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="Name">
+        <label for="email">Email or Phone number</label>
+        <input type="text" id="email" name="Contact">
+        <label for="message">Message</label>
+        <textarea id="message" name="Message"></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

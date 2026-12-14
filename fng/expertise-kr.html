@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expertise | FEAR &amp; GREED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== 1. 헤더 ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index-kr.html" class="logo"><img src="images/logo-white.png" alt="FEAR & GREED"></a>
+      <nav class="menu">
+        <a href="aboutus-kr.html">About us</a>
+        <a href="expertise-kr.html" class="active">Expertise</a>
+        <a href="professionals-kr.html">Professionals</a>
+        <a href="contact-kr.html">Contact</a>
+      </nav>
+      <div class="lang">
+        <a href="expertise.html">EN</a>
+        <a href="expertise-kr.html" class="on">KR</a>
+      </div>
+      <!-- 모바일 메뉴 버튼 (☰) -->
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <!-- ==================== 2. 상단 배경 ==================== -->
+  <section class="page-hero center" id="top">
+    <div class="page-hero-bg bg-expertise"></div>
+    <div class="container">
+      <h1>Expertise</h1>
+      <p>F&amp;G는 <span class="gold">변호사</span>와 <span class="gold">변리사</span>, <span class="gold">세무사</span>, <span class="gold">공인중개사</span>로 팀이 구성되어 있으며<br>각 분야의 전문가들이 고객 맞춤 서비스를 제공합니다.</p>
+    </div>
+  </section>
+
+
+  <!-- ==================== 3. 분야 탭 ====================
+       탭 = 라디오 버튼(input) + 이름표(label) 짝이에요.
+       label 의 for 와 input 의 id 를 같게 맞추면 돼요. -->
+  <section class="expertise-page">
+    <div class="container">
+      <div class="tabs reveal">
+
+        <input type="radio" name="tab" id="tab1" checked>
+        <input type="radio" name="tab" id="tab2">
+        <input type="radio" name="tab" id="tab3">
+        <input type="radio" name="tab" id="tab4">
+
+        <!-- 탭 버튼 4개 -->
+        <div class="tab-menu">
+          <label for="tab1"><img src="images/icon-legal.png" alt="">법률 자문</label>
+          <label for="tab2"><img src="images/icon-ip.png" alt="">지식재산권(IP)<br>법률 자문</label>
+          <label for="tab3"><img src="images/icon-tax.png" alt="">세무 자문</label>
+          <label for="tab4"><img src="images/icon-realestate.png" alt="">REITs 및 부동산 중개,<br>투자 자문</label>
+        </div>
+
+        <!-- 탭 1 내용 -->
+        <div class="tab-panel panel1">
+          <h3>법률 자문</h3>
+          <ul>
+            <li>크립토커런시 &amp; NFT 프로젝트 엑셀러레이팅 서비스</li>
+            <li>크립토커런시 &amp; NFT 프로젝트 펀드레이징 및 파트너사 브릿징</li>
+            <li>국내 및 국외 (싱가폴, 포르투갈) 법인설립 및 관리</li>
+            <li>EOR 서비스</li>
+            <li>크립토커런시 프로젝트 HR 및 리쿠르팅 서비스 (팀빌딩)</li>
+            <li>거래소 상장 시, 법률의견서 자문</li>
+            <li>법정소송 관련 상담 서비스</li>
+          </ul>
+        </div>
+
+        <!-- 탭 2 내용 -->
+        <div class="tab-panel panel2">
+          <h3>지식재산권(IP) 법률 자문</h3>
+          <ul>
+            <li>지식재산권 포트폴리오 구축 서비스</li>
+            <li>특허권, 상표권, 디자인권 출원 등록</li>
+            <li>제품, 서비스 기획 및 FTO 리포트 작성</li>
+            <li>특허 회피 설계 컨설팅</li>
+            <li>특허권 아이디어 도출 및 독점 사업화 (고도화) 컨설팅</li>
+            <li>투자유치 및 정부지원자금 자문 서비스</li>
+            <li>스타트업 기업 가치평가 제고 컨설팅</li>
+            <li>VC &amp; PE 투자유치 브릿징</li>
+            <li>M&amp;A 및 투자 관련 자문</li>
+            <li>브랜드 보호 모니터링</li>
+            <li>IP 소송 전략 상담 서비스</li>
+          </ul>
+        </div>
+
+        <!-- 탭 3 내용 -->
+        <div class="tab-panel panel3">
+          <h3>세무 자문</h3>
+          <ul>
+            <li>크립토커런시 소득에 대한 절세 컨설팅</li>
+            <li>세무 조사 및 조세 불복 직접 대응 도움</li>
+            <li>기본적인 세금 신고 및 기장 서비스</li>
+          </ul>
+        </div>
+
+        <!-- 탭 4 내용 -->
+        <div class="tab-panel panel4">
+          <h3>REITs 및 부동산 중개, 투자 자문</h3>
+          <ul>
+            <li>기업 이전 등 상업용 부동산 중개</li>
+            <li>단독주택, 아파트 등 주거용 부동산 중개</li>
+            <li>부동산 매입 및 매각</li>
+            <li>임대차, PM 등 부동산 자산관리 서비스</li>
+            <li>부동산 투자 컨설팅 및 세미나</li>
+            <li>공∙경매 매수 신청대리 및 세미나</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 4. 푸터 ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <img src="images/symbol.png" alt="F&G" class="footer-logo">
+        <div class="footer-text">
+          <p>FEAR &amp; GREED Consulting Group. Co</p>
+          <p>Head Office - 서울특별시 논현로 124길 5, 1층, 06105</p>
+          <p>Branch Office - 서울특별시 강남구 테헤란로 152, GFC 41층, 06236</p>
+          <p>TEL : 02-548-9110</p>
+          <p>FAX : 070-4758-8450</p>
+          <p>E-MAIL : info@fnglaw.io</p>
+        </div>
+        <a href="#top" class="top-btn">↑<br>TOP</a>
+      </div>
+      <p class="copyright">Copyright 2022 by FEAR &amp; GREED. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ==================== 5. 연락 버튼 + 팝업 ==================== -->
+  <a href="#popup" class="float-btn"><img src="images/icon-contact.png" alt="Contact us"></a>
+
+  <div class="popup" id="popup">
+    <div class="popup-box">
+      <a href="#close" class="popup-close">×</a>
+      <h3>Contact us</h3>
+      <form action="mailto:info@fnglaw.io" method="post" enctype="text/plain">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="Name">
+        <label for="email">Email or Phone number</label>
+        <input type="text" id="email" name="Contact">
+        <label for="message">Message</label>
+        <textarea id="message" name="Message"></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

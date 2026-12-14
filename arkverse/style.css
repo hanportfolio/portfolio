@@ -1,0 +1,787 @@
+/* =========================================================
+   Arkverse - style.css
+   색상이나 글꼴을 바꾸고 싶으면 맨 위 :root 만 고치면 돼요.
+   ========================================================= */
+
+:root {
+  --bg: #06121d;           /* 기본 배경 (짙은 남색) */
+  --bg-2: #0b1e2d;         /* 카드 배경 */
+  --point: #2aa8ff;        /* 포인트 색 (파랑) */
+  --point-2: #36e0c8;      /* 보조 포인트 (민트) */
+  --white: #ffffff;
+  --gray: #9fb0c0;         /* 설명 글자 색 */
+  --line: rgba(255, 255, 255, 0.1);  /* 테두리 선 */
+  --light: #eef4f8;        /* 밝은 섹션 배경 */
+  --font: 'Poppins', sans-serif;
+  --radius: 20px;          /* 모서리 둥글기 */
+}
+
+
+/* ---------- 기본 설정 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* 메뉴 클릭 시 부드럽게 이동 */
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* 가운데 정렬된 내용 영역 */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.narrow {
+  max-width: 860px;
+}
+
+
+/* ---------- 공통: 버튼 ---------- */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--point);
+  color: var(--white);
+  font-weight: 600;
+  border-radius: 50px;
+  border: 2px solid var(--point);
+  transition: 0.3s;
+}
+
+/* 버튼 마우스오버: 살짝 위로 + 그림자 */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(42, 168, 255, 0.5);
+}
+
+.btn-line {
+  background: transparent;
+}
+
+.btn-line:hover {
+  background: var(--point);
+}
+
+.btn-small {
+  padding: 8px 22px;
+  font-size: 14px;
+}
+
+
+/* ---------- 공통: 섹션 제목 ---------- */
+.section {
+  padding: 120px 0;
+}
+
+.label {
+  display: inline-block;
+  color: var(--point-2);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 40px;
+}
+
+.sub-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 80px 0 28px;
+}
+
+.text {
+  color: var(--gray);
+  margin-bottom: 18px;
+}
+
+.center-text {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+/* 왼쪽 제목, 오른쪽 설명 2단 */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.two-col .btn {
+  margin-top: 10px;
+}
+
+
+/* ---------- 공통: 그리드 (칸 나누기) ---------- */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+
+
+/* ---------- 공통: 카드 ---------- */
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px 30px;
+  transition: 0.4s;
+}
+
+.card-icon {
+  width: 64px;
+  margin-bottom: 24px;
+  transition: 0.4s;
+}
+
+.card h4 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* 카드 소제목 (작은 파란 글씨) - 미션 박스에도 같이 써요 */
+.card-sub {
+  color: var(--point-2) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.mission-box .card-sub {
+  margin: 6px 0 0;
+}
+
+.card p {
+  color: var(--gray);
+  font-size: 15px;
+}
+
+/* 카드 마우스오버: 위로 뜨고 테두리 파랗게, 아이콘 커짐 */
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--point);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card:hover .card-icon {
+  transform: scale(1.15) rotate(-6deg);
+}
+
+/* 배경 사진 위에 올리는 반투명 카드 */
+.card-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.card-glass .card-icon {
+  margin: 0 auto 20px;
+  width: 56px;
+}
+
+.card-glass p {
+  color: var(--white);
+}
+
+
+/* ---------- 1. 헤더 ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: transparent;              /* 맨 위에 있을 땐 투명 */
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+}
+
+/* 스크롤을 내리면 배경 생김 (class="scrolled" 는 index.html 맨 아래 script가 붙여요) */
+.header.scrolled {
+  background: rgba(6, 18, 29, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--line);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 76px;
+}
+
+.header-logo img {
+  height: 22px;
+  width: auto;
+}
+
+.menu {
+  display: flex;
+  gap: 32px;
+}
+
+.menu a {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray);
+  transition: 0.3s;
+}
+
+/* 메뉴 밑줄: 평소엔 0, 마우스오버 시 늘어남 */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--point);
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: var(--white);
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+
+/* ---------- 2. 히어로 ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 140px 0 100px;
+  /* 배경 사진 위에 어두운 그라데이션 */
+  background:
+    linear-gradient(rgba(6, 18, 29, 0.55), var(--bg)),
+    url(images/bg-about.jpg) center / cover no-repeat;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-logo {
+  width: 180px;
+  margin-bottom: 30px;
+  animation: float 4s ease-in-out infinite;  /* 둥둥 떠다니는 효과 */
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.hero-badge {
+  padding: 8px 20px;
+  border: 1px solid var(--point-2);
+  color: var(--point-2);
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 40px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 50px;
+}
+
+
+/* ---------- SNS 아이콘 (히어로, 푸터 공통) ---------- */
+.sns {
+  display: flex;
+  gap: 14px;
+}
+
+.sns a {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.sns img {
+  width: 22px;
+}
+
+/* SNS 마우스오버: 위로 + 파란 배경 */
+.sns a:hover {
+  transform: translateY(-5px);
+  background: var(--point);
+  border-color: var(--point);
+}
+
+
+/* ---------- 3. About: 미션 박스 ---------- */
+.mission {
+  margin-top: 0;
+}
+
+.mission-box {
+  padding: 36px 30px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #0f3a52, #0b1e2d);
+  transition: 0.4s;
+}
+
+.mission-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--point-2);
+}
+
+.mission-box h4 {
+  font-size: 22px;
+  margin: 10px 0 12px;
+}
+
+.mission-box p {
+  color: var(--gray);
+  font-size: 15px;
+}
+
+.mission-box b {
+  color: var(--white);
+}
+
+.mission-box:hover {
+  transform: translateY(-8px);
+  background: linear-gradient(135deg, #12507a, #0b1e2d);
+}
+
+
+/* ---------- 4. NFT (밝은 섹션) ---------- */
+.section-light {
+  background: var(--light);
+  color: var(--bg);
+}
+
+.section-light .text {
+  color: #4c5d6c;
+}
+
+.section-light .label {
+  color: var(--point);
+}
+
+.nft-list img {
+  width: 100%;
+  border-radius: var(--radius);
+  transition: 0.4s;
+}
+
+/* NFT 마우스오버: 커지면서 살짝 기울기 */
+.nft-list img:hover {
+  transform: scale(1.06) rotate(-2deg);
+  box-shadow: 0 20px 40px rgba(6, 18, 29, 0.3);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tags li {
+  padding: 12px 22px;
+  background: var(--white);
+  border: 1px solid #d6e2ea;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.tags li:hover {
+  background: var(--point);
+  border-color: var(--point);
+  color: var(--white);
+}
+
+/* 3D 갤러리 배너 */
+.gallery-banner {
+  position: relative;
+  display: block;
+  margin-top: 60px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.gallery-banner img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: 0.6s;
+}
+
+.gallery-text {
+  position: absolute;
+  left: 40px;
+  bottom: 36px;
+  color: var(--white);
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  transition: 0.4s;
+}
+
+/* 배너 마우스오버: 사진 확대 + 글자 오른쪽으로 */
+.gallery-banner:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-banner:hover .gallery-text {
+  transform: translateX(10px);
+}
+
+
+/* ---------- 배경 사진 섹션 (Token, Roadmap, FAQ) ---------- */
+.section-bg {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;   /* 스크롤할 때 배경 고정 효과 */
+}
+
+.bg-token {
+  background-image: linear-gradient(rgba(6, 18, 29, 0.85), rgba(6, 18, 29, 0.92)), url(images/bg-token.jpg);
+}
+
+.bg-roadmap {
+  background-image: linear-gradient(rgba(6, 18, 29, 0.85), rgba(6, 18, 29, 0.92)), url(images/bg-roadmap.jpg);
+}
+
+.bg-faq {
+  background-image: linear-gradient(rgba(6, 18, 29, 0.85), rgba(6, 18, 29, 0.92)), url(images/bg-faq.jpg);
+}
+
+
+/* ---------- 5. Token ---------- */
+.token-box {
+  padding: 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(42, 168, 255, 0.2), rgba(54, 224, 200, 0.05));
+  transition: 0.4s;
+}
+
+.token-box h3 {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.token-box p {
+  color: var(--gray);
+}
+
+.token-box:hover {
+  transform: translateY(-8px);
+  border-color: var(--point-2);
+}
+
+
+/* ---------- 6. Roadmap ---------- */
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.roadmap li {
+  padding: 26px 24px;
+  min-height: 140px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.roadmap li span {
+  display: block;
+  color: var(--point-2);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* 로드맵 마우스오버: 파란 배경으로 채워짐 */
+.roadmap li:hover {
+  background: var(--point);
+  border-color: var(--point);
+  transform: translateY(-6px);
+}
+
+.roadmap li:hover span {
+  color: var(--white);
+}
+
+
+/* ---------- 7. Team ---------- */
+.team {
+  text-align: center;
+}
+
+.member {
+  display: block;
+  padding: 30px 20px;
+  border-radius: var(--radius);
+  transition: 0.4s;
+}
+
+.member img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  border: 4px solid var(--bg-2);
+  transition: 0.4s;
+}
+
+.member h4 {
+  font-size: 18px;
+}
+
+.member p {
+  color: var(--gray);
+  font-size: 14px;
+}
+
+/* 팀원 마우스오버: 카드 배경 + 사진 테두리 파랗게 */
+.member:hover {
+  background: var(--bg-2);
+}
+
+.member:hover img {
+  transform: scale(1.08);
+  border-color: var(--point);
+}
+
+
+/* ---------- 8. FAQ ---------- */
+.faq {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  padding: 24px 40px 24px 0;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;       /* 기본 화살표 숨기기 */
+  position: relative;
+  transition: 0.3s;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 오른쪽 + 아이콘 */
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 18px;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--point);
+  transition: 0.3s;
+}
+
+/* 열렸을 때 + 가 x 로 회전 */
+.faq[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq summary:hover {
+  color: var(--point);
+}
+
+.faq p {
+  color: var(--gray);
+  padding-bottom: 24px;
+}
+
+.faq p a {
+  color: var(--point);
+  text-decoration: underline;
+}
+
+
+/* ---------- 9. 푸터 ---------- */
+.footer {
+  padding: 80px 0 50px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-logo {
+  width: 120px;
+  opacity: 0.9;
+}
+
+.copyright {
+  color: var(--gray);
+  font-size: 13px;
+}
+
+/* 맨 위로 버튼 */
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--point);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  z-index: 50;
+  transition: 0.3s;
+}
+
+.to-top:hover {
+  transform: translateY(-5px);
+  background: var(--point-2);
+}
+
+
+/* =========================================================
+   태블릿 (1024px 이하)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .menu { display: none; }          /* 메뉴 숨기기 */
+  .grid-4, .roadmap { grid-template-columns: repeat(2, 1fr); }
+  .grid-5 { grid-template-columns: repeat(3, 1fr); }
+  .title { font-size: 40px; }
+  .hero-title { font-size: 48px; }
+}
+
+
+/* =========================================================
+   모바일 (768px 이하)
+   ========================================================= */
+@media (max-width: 768px) {
+  /* 모바일 헤더: 맨 위에선 투명, 스크롤하면 진한 남색 배경 */
+  .header.scrolled { background: rgba(6, 18, 29, 0.94); }
+
+  .section { padding: 80px 0; }
+  .two-col { grid-template-columns: 1fr; gap: 10px; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-5 { grid-template-columns: repeat(2, 1fr); }
+  .team.grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .title { font-size: 32px; }
+  .hero-title { font-size: 36px; }
+  .hero-logo { width: 130px; }
+  .hero-buttons { flex-direction: column; }
+  .member img { width: 110px; height: 110px; }
+  .gallery-banner img { height: 200px; }
+  .gallery-text { left: 20px; bottom: 20px; font-size: 20px; }
+  .section-bg { background-attachment: scroll; }  /* 모바일은 배경 고정 끄기 */
+  .card { padding: 26px 18px; }
+  .grid-4 { gap: 14px; }
+
+  /* NFT 8개: 옆으로 밀어서 넘기는 슬라이드 (양옆 이미지가 살짝 보이게) */
+  .nft-list {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;     /* 손을 떼면 이미지 한 장에 딱 맞춰 멈춤 */
+    margin: 0 -24px;                   /* 화면 끝까지 넓게 */
+    padding: 10px 24px 20px;
+    scrollbar-width: none;             /* 스크롤바 숨기기 */
+  }
+  .nft-list::-webkit-scrollbar { display: none; }
+
+  .nft-list img {
+    flex: 0 0 72%;                     /* 한 장이 화면의 72% → 다음 장이 살짝 보임 */
+    width: 72%;
+    min-width: 0;
+    scroll-snap-align: center;
+  }
+
+  .nft-list img:hover { transform: none; box-shadow: none; }
+
+  /* 점 표시 */
+  .nft-dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+  .nft-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(6, 18, 29, 0.2);
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .nft-dots button.on { width: 24px; background: var(--point); }   /* 지금 보는 이미지: 길쭉한 파란 점 */
+}
+
+.nft-dots { display: none; }   /* PC에서는 점 숨김 */
+@media (max-width: 768px) { .nft-dots { display: flex; } }

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | FEAR &amp; GREED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== 1. 헤더 ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><img src="images/logo-white.png" alt="FEAR & GREED"></a>
+      <nav class="menu">
+        <a href="aboutus.html">About us</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="professionals.html">Professionals</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <div class="lang">
+        <a href="contact.html" class="on">EN</a>
+        <a href="contact-kr.html">KR</a>
+      </div>
+      <!-- 모바일 메뉴 버튼 (☰) -->
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <!-- ==================== 2. 상단 배경 ==================== -->
+  <section class="page-hero center" id="top">
+    <div class="page-hero-bg bg-contact"></div>
+    <div class="container">
+      <h1>Contact</h1>
+    </div>
+  </section>
+
+
+  <!-- ==================== 3. 지도 + 연락처 ==================== -->
+  <section class="contact-page">
+    <div class="container contact-wrap">
+
+      <!-- 왼쪽: 지도 -->
+      <div class="map reveal">
+        <img src="images/map.png" alt="Head office map">
+      </div>
+
+      <!-- 오른쪽: 연락처 -->
+      <div class="reveal delay-1">
+        <ul class="info-list">
+          <li>
+            <img src="images/icon-location.png" alt="">
+            <div>
+              <h4>Head Office</h4>
+              <p>1F, 5, Nonhyeon-ro 124-gil, Gangnam-gu, Seoul, 06105, Korea</p>
+            </div>
+          </li>
+          <li>
+            <img src="images/icon-location.png" alt="">
+            <div>
+              <h4>Branch Office</h4>
+              <p>41F, 152, Teheran-ro, Gangnam-gu, Seoul, 06236, Korea</p>
+            </div>
+          </li>
+          <li><img src="images/icon-phone.png" alt=""><a href="tel:+8225489110">+82-2-548-9110</a></li>
+          <li><img src="images/icon-fax.png" alt="">+82-70-4758-8450</li>
+        </ul>
+
+        <!-- 분야별 이메일 -->
+        <div class="mail-list">
+          <a href="mailto:info@fnglaw.io"><span>Main Contact</span>info@fnglaw.io</a>
+          <a href="mailto:jwpark@fnglaw.io"><span>Crypto NFT Legal</span>jwpark@fnglaw.io</a>
+          <a href="mailto:yjkim@fnglaw.io"><span>Intellectual Property</span>yjkim@fnglaw.io</a>
+          <a href="mailto:jhjo@fnglaw.io"><span>Taxation</span>jhjo@fnglaw.io</a>
+          <a href="mailto:jacob.ahn@fnglaw.io"><span>Real Estate</span>jacob.ahn@fnglaw.io</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== 4. 푸터 ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <img src="images/symbol.png" alt="F&G" class="footer-logo">
+        <div class="footer-text">
+          <p>FEAR &amp; GREED Consulting Group. Co</p>
+          <p>Head Office - 1F, 5, Nonhyeon-ro 124-gil, Gangnam-gu, Seoul, Korea</p>
+          <p>Branch Office - 41F, 152, Teheran-ro, Gangnam-gu, Seoul, 06236, Korea</p>
+          <p>TEL : +82-2-548-9110</p>
+          <p>FAX : +82-70-4758-8450</p>
+          <p>E-MAIL : info@fnglaw.io</p>
+        </div>
+        <a href="#top" class="top-btn">↑<br>TOP</a>
+      </div>
+      <p class="copyright">Copyright 2022 by FEAR &amp; GREED. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ==================== 5. 연락 버튼 + 팝업 ==================== -->
+  <a href="#popup" class="float-btn"><img src="images/icon-contact.png" alt="Contact us"></a>
+
+  <div class="popup" id="popup">
+    <div class="popup-box">
+      <a href="#close" class="popup-close">×</a>
+      <h3>Contact us</h3>
+      <form action="mailto:info@fnglaw.io" method="post" enctype="text/plain">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="Name">
+        <label for="email">Email or Phone number</label>
+        <input type="text" id="email" name="Contact">
+        <label for="message">Message</label>
+        <textarea id="message" name="Message"></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
