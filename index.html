@@ -229,28 +229,28 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.case .rank li i{transition:none;transform:none}.search::after,.pick-arrow{animation:none}}
 
 /* 배너 결과 카드 (클릭률 비교) */
-.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:center;margin-bottom:clamp(40px,5vw,64px);padding:clamp(28px,5vw,64px);background:#fff;border:1px solid var(--line-l);border-radius:32px;font-family:var(--kr)}
-.result .tag{font-size:.85rem;font-weight:600;color:#5c8a00}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:center;margin-bottom:clamp(40px,5vw,64px);padding:clamp(28px,5vw,64px);background:var(--ink);color:var(--white);border-radius:32px;font-family:var(--kr)}   /* 카카오톡 결과 카드: 위 사례 카드처럼 검은 배경 */
+.result .tag{font-size:.85rem;font-weight:600;color:var(--lime)}
 .result h3{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.3;margin:14px 0 16px}
-.result p{color:#5d6256;font-size:.95rem}
+.result p{color:#a6ab9d;font-size:.95rem}
 .result .big-num{display:block;margin:26px 0 6px;font-family:var(--sans);font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:1}
-.result .big-num em{font-style:normal;background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 calc(100% - 10px)/100% 20%}   /* 밑줄: 10px = 아래에서 띄운 높이, 20% = 두께 */
+.result .big-num em{font-style:normal;color:var(--lime)}   /* +20% 숫자를 포인트 컬러(라임)로 */
 .ctr{display:grid;gap:26px;min-width:0}
 .ctr-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}   /* 높이가 달라도 아래 글씨 줄이 맞게 */
 .ctr-shots figure{margin:0;display:grid;gap:8px}
-.ctr-shots img{width:100%;border-radius:14px;border:1px solid var(--line-l)}
-.ctr-shots figcaption{font-size:.82rem;color:#7b8072}
-.ctr-shots b{font-family:var(--sans);color:var(--ink)}
+.ctr-shots img{width:100%;border-radius:14px;border:1px solid #2c3127}
+.ctr-shots figcaption{font-size:.82rem;color:#8b8f86}
+.ctr-shots b{font-family:var(--sans);color:var(--white)}
 .ctr-shots .win img{border:2px solid var(--lime)}   /* 최고 클릭률 배너 라임 테두리 */
-.ctr-shots .win b{color:#5c8a00}
+.ctr-shots .win b{color:var(--lime)}
 .ctr-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end}
 .ctr-row strong{font-size:1rem}
-.ctr-row small{display:block;font-size:.8rem;color:#7b8072;font-weight:400}
+.ctr-row small{display:block;font-size:.8rem;color:#8b8f86;font-weight:400}
 .ctr-row b{font-family:var(--sans);font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:700;letter-spacing:-.03em;line-height:1}
-.ctr-track{grid-column:1/-1;height:18px;border-radius:999px;background:var(--light);overflow:hidden}
-.ctr-track i{display:block;height:100%;width:var(--w);border-radius:999px;background:#cfd5c3;transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.6,0,.2,1) .3s}
-.ctr-row.win .ctr-track i{background:var(--ink)}
-.ctr-row.win b{color:#5c8a00}
+.ctr-track{grid-column:1/-1;height:18px;border-radius:999px;background:#23271f;overflow:hidden}
+.ctr-track i{display:block;height:100%;width:var(--w);border-radius:999px;background:#4a4f43;transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.6,0,.2,1) .3s}
+.ctr-row.win .ctr-track i{background:var(--lime)}
+.ctr-row.win b{color:var(--lime)}
 .result.on .ctr-track i{transform:scaleX(1)}   /* 화면에 들어오면 막대가 차오름 */
 @media (prefers-reduced-motion:reduce){.ctr-track i{transition:none;transform:none}}
 
@@ -344,6 +344,32 @@ body.lb-open{overflow:hidden}
 .b-card .go{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--lime);color:var(--ink);font-family:var(--kr);font-size:.9rem;font-weight:600;text-decoration:none;transition:.3s}
 .b-text .redo{margin:14px 0 0;font-family:var(--kr);font-size:.78rem;color:rgba(255,255,255,.55)}   /* 재구현 안내 문구 */
 .b-card .go:hover{background:var(--white);transform:translateY(-3px)}
+/* 웹사이트 구축 과정 (카드 아래 가로 전체) */
+.process{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:clamp(24px,3vw,36px);font-family:var(--kr)}
+.p-tag{font-size:.8rem;font-weight:600;color:#36e0c8;margin-bottom:18px}
+.p-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 2.2fr;gap:clamp(18px,3vw,40px)}
+.p-steps>li>b{display:block;font-family:var(--sans);font-size:.85rem;font-weight:700;letter-spacing:.02em;color:#fff;margin-bottom:10px}
+.p-steps p{color:rgba(255,255,255,.72);font-size:.92rem;line-height:1.6;margin:0}
+.p-trade{margin:24px 0 0;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.06);font-size:.88rem;line-height:1.6;color:rgba(255,255,255,.78)}
+.p-trade b{margin-right:10px;color:#36e0c8;font-weight:600}
+.p-head,.p-pairs li{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.1fr);align-items:center}
+.p-head b:last-child{grid-column:3}
+.p-pairs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.p-pairs span:first-child{justify-self:start;padding:6px 12px;border:1px solid rgba(54,224,200,.4);border-radius:999px;font-size:.82rem;color:rgba(255,255,255,.88)}   /* 발견: 민트 테두리 태그 */
+.p-pairs li::before{content:"→";grid-column:2;grid-row:1;text-align:center;color:#36e0c8}   /* 발견 → 결정 화살표 */
+.p-head{margin-bottom:12px}
+.p-head b{font-family:var(--sans);font-size:.85rem;font-weight:700;letter-spacing:.02em;color:#fff}
+.p-pairs span{grid-row:1}
+.p-pairs span:last-child{grid-column:3;font-size:.92rem;color:rgba(255,255,255,.88)}   /* 결정 */
+/* F&G 카드는 민트 대신 골드 색 */
+.fng .p-tag,.fng .p-trade b,.fng .p-pairs li::before,.fng .p-head b:first-child::after,.fng .p-pairs span:last-child::before{color:#eac090}
+.fng .p-pairs span:first-child{border-color:rgba(234,192,144,.45)}
+@media (max-width:960px){.p-steps{grid-template-columns:1fr}}
+@media (max-width:760px){.p-head{display:flex;gap:6px}.p-head b:first-child::after{content:" →";color:#36e0c8}.p-pairs{gap:16px}.p-pairs li{grid-template-columns:1fr;gap:6px}.p-pairs li::before{content:none}.p-pairs span{grid-row:auto}.p-pairs span:last-child{grid-column:1;padding-left:18px;text-indent:-18px}.p-pairs span:last-child::before{content:"→ ";color:#36e0c8}}
+/* 구축 과정 등장 모션 */
+.js .b-card.rv .process{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .b-card.rv.on .process{opacity:1;translate:0 0;transition-delay:.5s}
+@media (prefers-reduced-motion:reduce){.js .b-card.rv .process{opacity:1;translate:none;transition:none}}
 .b-devices{position:relative;padding:0 60px 40px 0}
 .b-desk{--h:400px;border:6px solid #1b1d1a;border-radius:16px;overflow:hidden;background:#1b1d1a;box-shadow:0 40px 80px rgba(0,0,0,.5);transition:transform .6s}
 .b-phone{--h:420px;position:absolute;right:0;bottom:0;width:200px;border:7px solid #1b1d1a;border-radius:30px;overflow:hidden;background:#1b1d1a;box-shadow:0 30px 60px rgba(0,0,0,.6);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -461,7 +487,7 @@ body.lb-open{overflow:hidden}
   .tile .tc{opacity:1;transform:none;padding:26px 10px 9px;font-size:.78rem}
   .sites{grid-template-columns:1fr;gap:56px}
   .scroller{height:480px}
-  .light{border-radius:24px 24px 0 0}
+  .light{border-radius:0}   /* 모바일: 커리어와 상세페이지 사이를 둥글리지 않고 평평하게 이어요 */
   .foot{grid-template-columns:1fr}
   .lb-prev,.lb-next{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin-top:0}
   .lb{padding-bottom:88px}
@@ -653,8 +679,8 @@ body.lb-open{overflow:hidden}
 
     <section class="wsec in" id="web" aria-labelledby="h-web">
       <div class="w-head rv m-stag">
-        <div><span class="eyebrow">Website</span><h2 id="h-web">디자인한 사람이,<br>끝까지 짠 사이트</h2></div>
-        <p><span class="meta">(주)모던아크 · 에프앤지컨설팅그룹 · 2021–2023</span>각 업종의 고객 특성을 파악하고, 그들이 원하는 것이 무엇인지 고민하며 제작했습니다.</p>
+        <div><span class="eyebrow">Website</span><h2 id="h-web">유저를 먼저 읽고,<br>사이트를 설계하다</h2></div>
+        <p><span class="meta">(주)모던아크 · 에프앤지컨설팅그룹 · 2021–2023</span>각 업종의 유저 특성을 파악하고, 그들이 원하는 것이 무엇인지 고민하며 제작했습니다.</p>
       </div>
       <!-- 웹사이트 쇼케이스: 사이트별 색 카드 + PC/모바일 화면 겹침 (화면은 자동 스크롤, 마우스 올리면 멈춤) -->
       <div class="bshow">
@@ -664,7 +690,6 @@ body.lb-open{overflow:hidden}
             <p class="co">01 · (주)모던아크 · 2021–2022</p>
             <h3>Arkverse</h3>
             <p class="lead">동물 테마 메타버스 NFT 프로젝트.</p>
-            <ul class="why"><li><b>WHY</b>유저의 몰입이 가장 중요한 프로젝트</li><li><b>→</b>흐름이 끊기지 않는 원페이지 웹사이트로 제작</li></ul>
             <div class="b-stats"><div><b>100<small>%</small></b><span>디자인·퍼블리싱</span></div><div><b>1<small>개월</small></b><span>작업 기간</span></div></div>
             <a class="go" href="arkverse/index.html" target="_blank" rel="noopener">사이트 열기 ↗</a>
             <p class="redo">※ 당시 작업을 바탕으로, 포트폴리오용으로 다시 구현한 사이트입니다.</p>
@@ -672,6 +697,21 @@ body.lb-open{overflow:hidden}
           <div class="b-devices">
             <div class="b-desk"><div class="pan" style="--t:45s"><img src="images/arkverse-copy.webp" alt="Arkverse PC 화면 전체" loading="lazy"></div></div>
             <div class="b-phone"><div class="pan" style="--t:55s"><img src="images/arkverse-copy-m.webp" alt="Arkverse 모바일 화면 전체" loading="lazy"></div></div>
+          </div>
+          <!-- 구축 과정: 01 리서치 → 02 발견 → 03 결정. 글자만 고치면 돼요. -->
+          <div class="process">
+            <p class="p-tag">구축 과정</p>
+            <ol class="p-steps">
+              <li><b>01 · 리서치</b><p>인기 NFT 프로젝트의 웹사이트와 커뮤니티를 살펴보며, 유저들의 성향을 분석했습니다.</p></li>
+              <!-- 02 발견 → 03 결정: 한 줄에 발견 하나 + 그에 맞는 결정 하나 -->
+              <li class="p-match">
+                <div class="p-head"><b>02 · 발견</b><b>03 · 결정</b></div>
+                <ul class="p-pairs">
+                  <li><span>프로젝트 스토리에 깊이 몰입</span><span>흐름이 끊기지 않는 원페이지로 제작, 등장 모션으로 차근차근 읽도록 유도</span></li>
+                  <li><span>러그풀(먹튀)에 대한 경계심</span><span>구체적인 설명과 12단계 로드맵으로 신뢰 확보</span></li>
+                  <li><span>어설퍼도 결과물이 있는 프로젝트에 주목</span><span>결과물을 바로 확인하도록 3D Gallery와 게임페이퍼를 상단에 배치</span></li>
+                </ul></li>
+            </ol>
           </div>
         </article>
 
@@ -681,7 +721,6 @@ body.lb-open{overflow:hidden}
             <p class="co">02 · 에프앤지컨설팅그룹 · 2022–2023</p>
             <h3>FEAR &amp; GREED</h3>
             <p class="lead">법률·컨설팅 그룹 웹사이트.</p>
-            <ul class="why"><li><b>WHY</b>신뢰가 가장 중요한 업종</li><li><b>→</b>다크 블루와 골드를 메인 컬러로, 무게감 있는 톤으로 제작</li></ul>
             <div class="b-stats"><div><b>100<small>%</small></b><span>디자인·퍼블리싱</span></div><div><b>3<small>주</small></b><span>작업 기간</span></div></div>
             <a class="go" href="fng/index.html" target="_blank" rel="noopener">사이트 열기 ↗</a>
             <p class="redo">※ 당시 작업을 바탕으로, 포트폴리오용으로 다시 구현한 사이트입니다.</p>
@@ -689,6 +728,22 @@ body.lb-open{overflow:hidden}
           <div class="b-devices">
             <div class="b-desk"><div class="pan" style="--t:25s"><img src="images/fng-copy.webp" alt="FEAR &amp; GREED PC 화면 전체" loading="lazy"></div></div>
             <div class="b-phone"><div class="pan" style="--t:30s"><img src="images/fng-copy-m.webp" alt="FEAR &amp; GREED 모바일 화면 전체" loading="lazy"></div></div>
+          </div>
+          <!-- 구축 과정 (F&G): 01 리서치 → 02 발견 → 03 결정. 글자만 고치면 돼요. -->
+          <div class="process">
+            <p class="p-tag">구축 과정</p>
+            <ol class="p-steps">
+              <li><b>01 · 리서치</b><p>국내외 법률·컨설팅 회사 웹사이트를 비교하며, 의뢰인이 회사를 고를 때 무엇을 확인하는지 살폈습니다.</p></li>
+              <!-- 02 발견 → 03 결정: 한 줄에 발견 하나 + 그에 맞는 결정 하나 -->
+              <li class="p-match">
+                <div class="p-head"><b>02 · 발견</b><b>03 · 결정</b></div>
+                <ul class="p-pairs">
+                  <li><span>첫인상에서 신뢰도를 판단</span><span>다크 블루와 골드, 무게감 있는 톤으로 제작</span></li>
+                  <li><span>누가 내 일을 맡는지 먼저 확인</span><span>전문가별 프로필과 경력을 상세히 공개</span></li>
+                  <li><span>분야가 넓어 원하는 정보를 찾기 어려움</span><span>전문분야를 4개 탭으로 정리</span></li>
+                  <li><span>해외 의뢰인의 문의</span><span>한국어·영어 전환 제공</span></li>
+                </ul></li>
+            </ol>
           </div>
         </article>
       </div>
