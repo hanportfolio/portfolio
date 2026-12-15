@@ -765,7 +765,7 @@ ul { list-style: none; }
 }
 
 /* 내용: 선택된 탭만 보이기 */
-.tab-panel { display: none; padding: 60px 40px 0; }
+.tab-panel { display: none; padding: 60px 40px 0; min-height: 380px; }   /* 최소 높이: 항목이 적은 탭(세무 3개)도 이 높이는 유지 → 아래 섹션이 크게 출렁이지 않아요 */
 
 #tab1:checked ~ .panel1,
 #tab2:checked ~ .panel2,
@@ -1152,7 +1152,7 @@ ul { list-style: none; }
 
   .icon-box, .tab-menu label { padding: 30px 10px; font-size: 15px; }
   .icon-box img, .tab-menu img { width: 60px; }
-  .tab-panel { padding: 40px 0 0; }
+  .tab-panel { padding: 40px 0 0; min-height: 480px; }   /* 모바일 최소 높이 (목록이 한 줄로 쌓여 더 길어요) */
   .tab-panel ul { grid-template-columns: 1fr; }
 
   .about-page, .contact-page { padding: 80px 0; }
