@@ -43,7 +43,7 @@
 
       <p class="hero-badge">1st NFT Minting is over</p>
 
-      <h1 class="hero-title">The Animal Metaverse,<br>made by animal lovers.</h1>
+      <h1 class="hero-title">The Animal <span class="point">Metaverse</span>,<br>made by animal lovers.</h1>
 
       <div class="hero-buttons">
         <a href="#nft" class="btn">Holder Benefits</a>
@@ -58,6 +58,7 @@
         <a href="https://medium.com/@arkverseofficial/" target="_blank"><img src="images/sns-medium.png" alt="Medium"></a>
       </div>
     </div>
+    <a href="#about" class="scroll-cue" aria-label="아래로 스크롤"><span></span></a>   <!-- 스크롤 안내 -->
   </section>
 
 
@@ -246,7 +247,7 @@
     <div class="container">
 
       <p class="label">Roadmap</p>
-      <h2 class="title">13 steps to the open beta</h2>
+      <h2 class="title">12 steps to the open beta</h2>
 
       <!-- 단계 추가/삭제는 <li> 한 줄씩 -->
       <ol class="roadmap">
@@ -260,9 +261,8 @@
         <li><span>Step 08</span>ARK Token IDO &amp; DEX listing</li>
         <li><span>Step 09</span>Formation of Arkverse DAO and Governance</li>
         <li><span>Step 10</span>ARK NFT: Animal Lives Matter Series</li>
-        <li><span>Step 11</span>ARK Editor Release</li>
-        <li><span>Step 12</span>Release of Arkverse Alpha Version</li>
-        <li><span>Step 13</span>Arkverse Open Beta</li>
+        <li><span>Step 11</span>Release of Arkverse Alpha Version</li>
+        <li><span>Step 12</span>Arkverse Open Beta</li>
       </ol>
 
     </div>
@@ -446,6 +446,77 @@
     }
     nftList.addEventListener('scroll', updateDots);
     updateDots();
+
+    /* 로드맵 지그재그: 줄마다 방향을 바꿔 칸을 놓고, 다음 단계 쪽으로 화살표를 달아요.
+       PC는 한 줄에 4칸, 1024px 이하는 2칸. 단계를 추가·삭제해도 자동으로 맞춰져요. */
+    const roadmapItems = document.querySelectorAll('.roadmap li');
+    const twoCols = window.matchMedia('(max-width: 1024px)');
+    function layoutRoadmap() {
+      const cols = twoCols.matches ? 2 : 4;
+      roadmapItems.forEach(function (li, i) {
+        const row = Math.floor(i / cols);
+        const pos = i % cols;
+        const reverse = row % 2 === 1;                 /* 짝수 번째 줄은 오른쪽 → 왼쪽 */
+        li.style.gridRow = row + 1;
+        li.style.gridColumn = reverse ? cols - pos : pos + 1;
+        if (i === roadmapItems.length - 1) { li.removeAttribute('data-arrow'); return; }   /* 마지막 단계는 화살표 없음 */
+        li.dataset.arrow = pos === cols - 1 ? 'down' : (reverse ? 'left' : 'right');
+      });
+    }
+    twoCols.addEventListener('change', layoutRoadmap);
+    layoutRoadmap();
+
+    /* 메인 배경이 마우스 반대 방향으로 살짝 움직여요 (마우스가 있는 PC에서만, 최대 14px) */
+    const hero = document.querySelector('.hero');
+    if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      hero.addEventListener('mousemove', function (e) {
+        const x = (e.clientX / window.innerWidth - 0.5) * -28;
+        const y = (e.clientY / window.innerHeight - 0.5) * -28;
+        hero.style.setProperty('--mx', x.toFixed(1) + 'px');
+        hero.style.setProperty('--my', y.toFixed(1) + 'px');
+      });
+    }
+
+    /* ===== 등장 모션 목록 =====
+       [어떤 요소, 모션 종류]  → 모션 종류는 style.css 맨 아래 설명 참고 */
+    const motionList = [
+      ['.hero-logo', 'rv-zoom'],
+      ['.hero-badge, .hero-title, .hero-buttons, .hero .sns', 'rv-up'],
+      ['.label, .title, .sub-title, .center-text', 'rv-up'],
+      ['.two-col > div:first-child', 'rv-left'],
+      ['.two-col > div:last-child', 'rv-right'],
+      ['.card, .mission-box, .token-box, .tags li, .roadmap li, .member, .faq', 'rv-up'],
+      ['.nft-list img, .gallery-banner', 'rv-zoom'],
+      ['.footer-inner > *', 'rv-up']
+    ];
+
+    const reveals = [];
+    motionList.forEach(function (item) {
+      document.querySelectorAll(item[0]).forEach(function (el) {
+        if (el.closest('.two-col') && !el.matches('.two-col > div')) return;   /* 두 칸 안의 제목은 칸과 함께 움직이니 따로 안 함 */
+        el.classList.add('reveal', item[1]);
+        reveals.push(el);
+      });
+    });
+
+    const showOnce = new IntersectionObserver(function (entries) {
+      let order = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.style.setProperty('--d', Math.min(order * 0.08, 0.5) + 's');   /* 같이 들어온 요소는 차례로 */
+        order++;
+        el.classList.add('on');
+        showOnce.unobserve(el);
+        /* 다 나타나면 모션용 class를 지워서 원래 hover 효과가 그대로 동작하게 */
+        setTimeout(function () {
+          el.classList.remove('reveal', 'on', 'rv-up', 'rv-left', 'rv-right', 'rv-zoom');
+          el.style.removeProperty('--d');
+        }, 1600);
+      });
+    }, { threshold: 0.15 });   /* 요소가 15% 보이면 시작 (맨 아래 푸터도 확실히 나타나게) */
+
+    reveals.forEach(function (el) { showOnce.observe(el); });
   </script>
 
 </body>

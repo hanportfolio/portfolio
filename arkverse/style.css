@@ -785,3 +785,144 @@ ul, ol {
 
 .nft-dots { display: none; }   /* PC에서는 점 숨김 */
 @media (max-width: 768px) { .nft-dots { display: flex; } }
+
+
+/* ===================================================
+   등장 모션 (스크롤해서 화면에 들어오면 한 번 나타남)
+   어떤 요소에 어떤 모션을 줄지는 index.html 맨 아래 script의 "등장 모션 목록"에서 정해요.
+     rv-up    아래에서 위로 (기본)
+     rv-left  왼쪽에서 / rv-right 오른쪽에서
+     rv-zoom  살짝 작았다가 커지며
+   같이 나타나는 요소들은 0.08초씩 차례로 나와요.
+   =================================================== */
+.reveal {
+  opacity: 0;
+  translate: 0 40px;
+  transition: opacity 0.8s ease, translate 1s cubic-bezier(.2,.7,.2,1), scale 1s cubic-bezier(.2,.7,.2,1) !important;
+  transition-delay: var(--d, 0s) !important;
+}
+.reveal.rv-left  { translate: -60px 0; }
+.reveal.rv-right { translate: 60px 0; }
+.reveal.rv-zoom  { translate: 0 20px; scale: 0.9; }
+.reveal.on { opacity: 1; translate: 0 0; scale: 1; }
+
+/* 움직임 줄이기 설정을 켠 사람에게는 모션 없이 바로 보여요 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; translate: none; scale: none; transition: none !important; }
+}
+
+
+
+/* ===================================================
+   로드맵 지그재그 + 단계 사이 화살표
+   순서대로 따라가도록 줄마다 방향이 바뀌어요 (1→4, 8←5, 9→12 …).
+   칸 위치와 화살표 방향(data-arrow)은 index.html 맨 아래 script가 자동으로 정해요.
+   화살표는 두 칸 사이 틈에 놓여 양쪽 칸에 살짝 겹쳐요.
+   =================================================== */
+.roadmap li { position: relative; }
+
+.roadmap li[data-arrow]::after {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg);                      /* 배경색으로 칸 테두리를 살짝 가려요 */
+  border: 1px solid rgba(54, 224, 200, 0.35);  /* 옅은 민트 테두리 */
+  color: var(--point-2);
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  opacity: 0.85;
+  pointer-events: none;
+}
+/* 위치: 틈(18px)의 절반 9px + 동그라미 절반 14px = 23px */
+.roadmap li[data-arrow="right"]::after { content: "→"; top: 50%; right: -23px; margin-top: -14px; }
+.roadmap li[data-arrow="left"]::after  { content: "←"; top: 50%; left: -23px;  margin-top: -14px; }
+.roadmap li[data-arrow="down"]::after  { content: "↓"; bottom: -23px; left: 50%; margin-left: -14px; }
+
+
+/* 강조 글자: 포인트 색 (메인 제목의 Metaverse) */
+.point { color: var(--point); }
+
+
+/* ===================================================
+   메인 비주얼(히어로) 상시 모션
+     배경     천천히 확대·축소 + 마우스 방향으로 살짝 움직임
+     배지     테두리에서 민트 빛이 퍼져 나감
+     Metaverse 글자 위로 빛이 지나감
+     첫 버튼  반짝이는 빛이 지나감
+     스크롤   맨 아래 마우스 모양 안의 점이 아래로 움직임
+   =================================================== */
+.hero { position: relative; overflow: hidden; isolation: isolate; background: var(--bg); }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -4%;                 /* 움직여도 가장자리가 비지 않게 조금 크게 */
+  z-index: -1;
+  background:
+    linear-gradient(rgba(6, 18, 29, 0.55), var(--bg)),
+    url(images/bg-about.jpg) center / cover no-repeat;
+  translate: var(--mx, 0px) var(--my, 0px);   /* 마우스 따라 (script가 값을 넣어요) */
+  transition: translate 0.8s ease-out;
+  animation: heroZoom 24s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+.hero-badge { animation: badgePulse 2.6s ease-out infinite; }
+@keyframes badgePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(54, 224, 200, 0.45); }
+  100% { box-shadow: 0 0 0 14px rgba(54, 224, 200, 0); }
+}
+
+.hero-title .point {
+  background: linear-gradient(100deg, var(--point) 40%, #bfe8ff 50%, var(--point) 60%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShine 4.5s ease-in-out infinite;
+}
+@keyframes textShine { 0%, 30% { background-position: 100% 0; } 70%, 100% { background-position: 0% 0; } }
+
+.hero-buttons .btn:first-child { position: relative; overflow: hidden; }
+.hero-buttons .btn:first-child::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: btnShine 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes btnShine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+
+/* 스크롤 안내 (마우스 모양) */
+.scroll-cue {
+  position: absolute;
+  left: 50%; bottom: 32px;
+  width: 26px; height: 42px;
+  margin-left: -13px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+}
+.scroll-cue span {
+  position: absolute;
+  left: 50%; top: 8px;
+  width: 4px; height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--point-2);
+  animation: cueDot 1.8s ease-in-out infinite;
+}
+@keyframes cueDot { 0% { opacity: 0; translate: 0 0; } 30% { opacity: 1; } 100% { opacity: 0; translate: 0 14px; } }
+.scroll-cue:hover { border-color: var(--point-2); }
+@media (max-width: 768px) { .scroll-cue { bottom: 20px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero-badge, .hero-title .point, .hero-buttons .btn:first-child::after, .scroll-cue span { animation: none; }
+  .hero-title .point { color: var(--point); background: none; }
+}
+
+/* 옆에서 들어오는 모션 때문에 가로 스크롤이 생기지 않게 */
+html, body { overflow-x: clip; }
