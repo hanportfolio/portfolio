@@ -73,6 +73,13 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .menu a:hover{opacity:1;color:var(--lime)}
 .talk{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;border:1px solid var(--lime);color:var(--lime);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.04em}
 .talk:hover{background:var(--lime);color:var(--ink)}
+/* 모바일 메뉴 버튼 (≡ → ✕) */
+.burger{display:none;position:relative;width:40px;height:40px;border:1px solid rgba(244,246,239,.25);border-radius:50%;background:transparent;cursor:pointer;padding:0}
+.burger span,.burger span::before{position:absolute;left:11px;width:16px;height:2px;background:var(--white);transition:transform .3s,top .3s}
+.burger span{top:15px}
+.burger span::before{content:"";left:0;top:7px}
+.nav.menu-open .burger span{top:19px;transform:rotate(45deg)}
+.nav.menu-open .burger span::before{top:0;transform:rotate(-90deg)}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:120px 0 80px;isolation:isolate}
@@ -125,7 +132,7 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 
 /* section heads (Career 섹션 제목에서 사용) */
 .sv-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
-.sv-head h2,.w-head h2{font-size:clamp(2.4rem,5.6vw,4.8rem);font-weight:700;letter-spacing:-.05em}
+.sv-head h2,.w-head h2{font-size:clamp(1.6rem,3.73vw,3.2rem);font-weight:700;letter-spacing:-.05em}
 .w-head h2{font-family:var(--kr);font-weight:800;letter-spacing:-.045em;line-height:1.18}   /* 작업 섹션 한글 대제목 */
 .sv-head p,.w-head p{font-family:var(--kr);color:var(--grey);max-width:30em}
 
@@ -149,6 +156,17 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 @keyframes feed{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(calc(-100% + var(--fh)))}}
 .phone:hover,.phone:focus-visible{transform:translateY(-10px)}
 .phone:hover img,.phone:focus-visible img{animation-play-state:paused}
+/* 상세페이지 "첫 화면" 표시: 화면이 맨 위에 멈춰 있을 때만 라임 테두리 + 태그가 보이고, 스크롤이 시작되면 사라져요 */
+.screen{position:relative}
+.first{position:absolute;inset:0;border:3px solid var(--lime);border-radius:32px;pointer-events:none;animation:firstOn var(--dur,36s) ease-in-out var(--delay,1s) infinite alternate both}
+.first b{position:absolute;top:40px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:var(--lime);color:var(--ink);font-family:var(--kr);font-size:.8rem;font-weight:700;white-space:nowrap}
+@keyframes firstOn{0%,5%{opacity:1}8%,100%{opacity:0}}
+.phone:hover .first,.phone:focus-visible .first{animation-play-state:paused}
+/* 고객 질문(Q) → 첫 화면의 답(→) */
+.dp-text .qa li::before{display:inline-block;width:20px;margin-right:6px;font-family:var(--sans);font-weight:700;color:var(--lime)}
+.dp-text .qa .q{color:var(--white)}
+.dp-text .qa .q::before{content:"Q"}
+.dp-text .qa .a::before{content:"→"}
 .open{position:absolute;left:50%;bottom:28px;transform:translate(-50%,10px);background:var(--lime);color:var(--ink);font-size:.85rem;font-weight:600;padding:8px 16px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .25s,transform .3s;z-index:2;font-family:var(--kr)}
 .phone:hover .open,.phone:focus-visible .open{opacity:1;transform:translate(-50%,0)}
 .dp-text{display:grid;gap:8px;width:100%;max-width:290px;font-family:var(--kr)}
@@ -176,6 +194,65 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .dark-btn:hover{background:#22261d}
 .dark-btn span{font-family:var(--sans);color:var(--white);opacity:.6;font-weight:500}
 .chip{display:inline-block;background:var(--lime);color:var(--ink);font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px;vertical-align:2px}
+
+/* 배너 사례 카드 (검색 트렌드 → 브랜드 선정 → 배너) */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,64px);align-items:center;margin-bottom:clamp(40px,5vw,64px);padding:clamp(28px,5vw,64px);background:var(--ink);color:var(--white);border-radius:32px;font-family:var(--kr)}
+.case .tag{font-size:.85rem;font-weight:600;color:var(--lime);letter-spacing:.02em}
+.case h3{font-size:clamp(1.6rem,3vw,2.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.25;margin:14px 0 30px}
+.case ol{margin:0;padding:0;list-style:none;display:grid;gap:22px}
+.case li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+.case li b{grid-row:span 2;font-family:var(--sans);font-size:.95rem;color:var(--lime)}   /* 01 02 03 번호 */
+.case li strong{font-size:1.05rem}
+.case li span{color:#a6ab9d;font-size:.95rem}
+.case .insight{grid-column:1/-1;padding-top:26px;border-top:1px solid var(--line-d);font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:700}
+.case .insight em{font-style:normal;color:var(--lime)}
+/* 오른쪽: 검색창 + 검색량 그래프 + 실제 배너 */
+.trend{display:grid;gap:14px;min-width:0}   /* min-width:0 = 긴 검색어가 카드를 밀어내지 않게 */
+.trend-box{background:#151713;border:1px solid var(--line-d);border-radius:22px;padding:18px 20px 14px}
+.search{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#fff;color:var(--ink);font-family:var(--sans);font-weight:600;font-size:.9rem}
+.search::after{content:"";width:2px;height:1.1em;background:var(--ink);animation:caret 1s steps(1) infinite}   /* 깜빡이는 커서 */
+@keyframes caret{50%{opacity:0}}
+.case .rank{margin-top:16px;gap:12px}
+.case .rank li{grid-template-columns:28px 120px minmax(0,1fr);gap:10px;align-items:center;padding:6px 10px;border-radius:12px;font-family:var(--sans);font-size:.88rem;color:#8b8f86;transition:background .5s 1.4s}
+.case .rank li b{grid-row:auto;font-size:.8rem;color:#5d6256}
+.case .rank li span{color:inherit;font-size:inherit;white-space:nowrap}
+.case .rank li i{display:block;height:12px;width:var(--w);border-radius:999px;background:#3a3f34;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.6,0,.2,1) .3s}
+.case.on .rank li i{transform:scaleX(1)}   /* 화면에 들어오면 막대가 차오름 */
+.case .rank li.top{color:var(--white);font-weight:700}
+.case .rank li.top b{color:var(--lime)}
+.case .rank li.top i{background:var(--lime);box-shadow:0 0 18px rgba(198,244,50,.5)}
+.case.on .rank li.top{background:rgba(198,244,50,.1)}   /* 1위 줄 하이라이트 (막대가 다 찬 뒤 켜짐) */
+.trend .note{font-size:.75rem;color:#6d7166;margin-top:6px}
+.pick-arrow{justify-self:center;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--ink);font-family:var(--sans);font-size:1.2rem;font-weight:700;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}   /* 화살표가 살짝 위아래로 움직임 */
+.pick img{width:100%;border-radius:16px;display:block}
+@media (prefers-reduced-motion:reduce){.case .rank li i{transition:none;transform:none}.search::after,.pick-arrow{animation:none}}
+
+/* 배너 결과 카드 (클릭률 비교) */
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:center;margin-bottom:clamp(40px,5vw,64px);padding:clamp(28px,5vw,64px);background:#fff;border:1px solid var(--line-l);border-radius:32px;font-family:var(--kr)}
+.result .tag{font-size:.85rem;font-weight:600;color:#5c8a00}
+.result h3{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.3;margin:14px 0 16px}
+.result p{color:#5d6256;font-size:.95rem}
+.result .big-num{display:block;margin:26px 0 6px;font-family:var(--sans);font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.result .big-num em{font-style:normal;background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 calc(100% - 10px)/100% 20%}   /* 밑줄: 10px = 아래에서 띄운 높이, 20% = 두께 */
+.ctr{display:grid;gap:26px;min-width:0}
+.ctr-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}   /* 높이가 달라도 아래 글씨 줄이 맞게 */
+.ctr-shots figure{margin:0;display:grid;gap:8px}
+.ctr-shots img{width:100%;border-radius:14px;border:1px solid var(--line-l)}
+.ctr-shots figcaption{font-size:.82rem;color:#7b8072}
+.ctr-shots b{font-family:var(--sans);color:var(--ink)}
+.ctr-shots .win img{border:2px solid var(--lime)}   /* 최고 클릭률 배너 라임 테두리 */
+.ctr-shots .win b{color:#5c8a00}
+.ctr-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end}
+.ctr-row strong{font-size:1rem}
+.ctr-row small{display:block;font-size:.8rem;color:#7b8072;font-weight:400}
+.ctr-row b{font-family:var(--sans);font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+.ctr-track{grid-column:1/-1;height:18px;border-radius:999px;background:var(--light);overflow:hidden}
+.ctr-track i{display:block;height:100%;width:var(--w);border-radius:999px;background:#cfd5c3;transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.6,0,.2,1) .3s}
+.ctr-row.win .ctr-track i{background:var(--ink)}
+.ctr-row.win b{color:#5c8a00}
+.result.on .ctr-track i{transform:scaleX(1)}   /* 화면에 들어오면 막대가 차오름 */
+@media (prefers-reduced-motion:reduce){.ctr-track i{transition:none;transform:none}}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:max(60px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));touch-action:pan-y;color:#fff}
@@ -224,19 +301,18 @@ body.lb-open{overflow:hidden}
 .job .k{font-family:var(--kr);font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--moss-2);color:var(--lime);white-space:nowrap}
 
 /* contact */
-.contact{background:var(--pale);color:var(--ink);color-scheme:light;padding-block:clamp(90px,11vw,150px) 0}
-.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
-.ct h2{font-size:clamp(3rem,7vw,6.4rem);font-weight:800;letter-spacing:-.055em}
-.ct h2 + p{font-family:var(--kr);color:#5d6256;margin-top:20px;max-width:24em}
-.mailbox{display:grid;gap:18px;background:#fff;border-radius:28px;padding:clamp(24px,3vw,36px);box-shadow:0 0 0 1px #dbe6c2}
-.mailbox label{font-size:.85rem;font-weight:600;font-family:var(--kr)}
-.mailrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #dbe6c2;border-radius:18px;padding:10px 10px 10px 20px;background:var(--light)}
-.mailrow a{flex:1;min-width:0;font-size:clamp(1.05rem,2vw,1.4rem);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
-.mailrow button{min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--lime);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;font-family:var(--kr)}
-.mailbox .note{font-family:var(--kr);font-size:.9rem;color:#5d6256;display:grid;gap:6px}
-.mailbox .note span::before{content:"+";color:#6f9a00;font-weight:700;margin-right:8px}
-.mailbox .cta{justify-self:start}
-.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-top:clamp(80px,10vw,140px);padding-block:32px;border-top:1px solid #d3e0b5;font-family:var(--kr);font-size:.88rem;color:#5d6256}
+.contact{background:var(--black);color:var(--white);padding-block:clamp(90px,11vw,150px) 0}   /* 블랙 배경 */
+#work{border-bottom-left-radius:36px;border-bottom-right-radius:36px}   /* 밝은 작업 영역 아래 모서리를 둥글게 → 블랙 푸터와 자연스럽게 이어짐 */
+.ct{display:grid;gap:40px}
+.ct h2{font-size:clamp(2rem,4.67vw,4.27rem);font-weight:800;letter-spacing:-.055em}
+.ct h2 + p{font-family:var(--kr);color:#a6ab9d;margin-top:20px;max-width:24em}
+/* 메일 주소 + 주소 복사 버튼 */
+.mailrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.mailrow a{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;overflow-wrap:anywhere;border-bottom:2px solid var(--lime);transition:color .3s}
+.mailrow a:hover{color:var(--lime)}
+.mailrow button{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--lime);background:transparent;color:var(--lime);font-size:.9rem;font-weight:600;cursor:pointer;font-family:var(--kr);transition:background .3s,color .3s}
+.mailrow button:hover{background:var(--lime);color:var(--ink)}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-top:clamp(80px,10vw,140px);padding-block:32px;border-top:1px solid var(--line-d);font-family:var(--kr);font-size:.88rem;color:var(--grey)}
 .foot .mark{display:block;height:3.2em;width:auto}   /* 맨 아래 로고: 오른쪽 두 줄 글과 같은 높이 (줄간격 1.6 × 2줄 = 3.2em) */
 .foot a{text-decoration:none}
 .foot a:hover{text-decoration:underline}
@@ -290,7 +366,7 @@ body.lb-open{overflow:hidden}
 /* =========================================================
    출현 모션
    class="rv" 가 붙은 요소는 화면에 들어오면 나타나고(class="on"),
-   화면 밖으로 완전히 나가면 다시 숨겨져서 돌아올 때 또 나타나요.
+   한 번 나타나면 그대로 유지돼요 (다시 스크롤해도 반복 안 함).
    모션 종류는 rv 옆에 붙이는 이름으로 골라요.
      (기본)  아래에서 위로
      m-blur  흐릿하게 → 또렷하게 (큰 제목)
@@ -340,12 +416,18 @@ body.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .js .rv,.js .m-stag>*,.js .b-card.rv .b-text>*,.js .b-card.rv .b-devices{opacity:1;translate:none;scale:none;filter:none;clip-path:none;transition:none}
   .js .rv.m-clip::after{display:none}
-  .screen img,.slot-bar i{animation:none}.slot-list{transition:none}
+  .screen img,.slot-bar i,.first{animation:none}.slot-list{transition:none}
 }
 @media (hover:none){.open{opacity:1;transform:translate(-50%,0)}}
 
 @media (max-width:960px){
   .menu{display:none}
+  .nav .in{justify-content:flex-start;gap:10px}
+  .talk{margin-left:auto}
+  .burger{display:block}
+  .nav.menu-open{background:rgba(5,6,5,.96);border-bottom-color:rgba(255,255,255,.06)}
+  .nav.menu-open .menu{display:flex;flex-direction:column;gap:0;position:absolute;top:72px;left:0;right:0;padding:8px var(--pad) 24px;background:rgba(5,6,5,.96)}   /* 펼친 메뉴 */
+  .nav.menu-open .menu a{padding:16px 0;border-bottom:1px solid var(--line-d);font-size:1.15rem;opacity:1}
   .sv-head,.w-head,.ct{grid-template-columns:1fr}
   .job{grid-template-columns:1fr auto}
   .job .when{grid-column:1;grid-row:1}
@@ -355,6 +437,8 @@ body.lb-open{overflow:hidden}
   .stat:first-child{grid-column:1/-1}   /* 3칸일 때: 첫 칸(실무 경력)은 한 줄 전체, 나머지 둘은 아래 나란히 */
 }
 @media (max-width:760px){
+  .case,.result{grid-template-columns:minmax(0,1fr);border-radius:24px}   /* 배너 사례·결과: 모바일은 한 줄로 */
+  .case .rank li{grid-template-columns:20px 100px minmax(0,1fr);gap:8px;padding:6px 8px}   /* 모바일: 막대가 더 길게 보이도록 이름 칸 좁힘 */
   .hero{padding-top:104px}
   .dps{--fh:460px;display:flex;gap:0;padding:36px 0 32px;border-radius:0;background:transparent;overflow:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}
   .dps::before{display:none}
@@ -382,10 +466,11 @@ body.lb-open{overflow:hidden}
 <header class="nav" id="nav">
   <div class="in">
     <a class="logo" href="#top" aria-label="HAN 처음으로"><img src="logo/han-logo-animated.svg" alt="HAN"></a>   <!-- 로고 (처음 열 때 한 번 움직임) -->
-    <nav class="menu" aria-label="섹션">
+    <nav class="menu" id="menu" aria-label="섹션">
       <a href="#about">About</a><a href="#career">Career</a><a href="#work">Work</a><a href="#contact">Contact</a>
     </nav>
     <a class="talk" href="#contact">LET'S WORK ↗</a>
+    <button type="button" class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span></button>   <!-- 모바일 메뉴 버튼 (PC에서는 숨김) -->
   </div>
 </header>
 
@@ -441,8 +526,8 @@ body.lb-open{overflow:hidden}
       </div>
       <div class="jobs rv m-stag">
         <div class="job"><span class="when">2023.08 — 2025.06</span><div><h3>와이치디 <span class="rank">대표</span></h3><p>유튜브 채널 영상 컷 편집, 자막.</p></div><span class="k">영상</span></div>
-        <div class="job"><span class="when">2022.08 — 2023.07</span><div><h3>에프앤지컨설팅그룹 <span class="rank">실장</span></h3><p>웹사이트 제작, 브로슈어 제작, 채권 추심 및 송무.</p></div><span class="k">웹사이트</span></div>
-        <div class="job"><span class="when">2021.11 — 2022.07</span><div><h3>(주)모던아크 <span class="rank">팀원</span></h3><p>블록체인 NFT 프로젝트 웹사이트 제작.</p></div><span class="k">웹사이트</span></div>
+        <div class="job"><span class="when">2022.08 — 2023.07</span><div><h3>에프앤지컨설팅그룹 <span class="rank">프리랜서/실장</span></h3><p>웹사이트 제작, 브로슈어 제작, 채권 추심 및 송무.</p></div><span class="k">웹사이트</span></div>
+        <div class="job"><span class="when">2021.11 — 2022.07</span><div><h3>(주)모던아크 <span class="rank">프리랜서/팀원</span></h3><p>블록체인 NFT 프로젝트 웹사이트 제작.</p></div><span class="k">웹사이트</span></div>
         <div class="job"><span class="when">2021.01 — 2021.06</span><div><h3><span style="white-space:nowrap">UX/UI디자인·</span>프론트엔드 교육과정 수료</h3><p>이젠컴퓨터아카데미</p></div><span class="k">웹사이트</span></div>
         <div class="job"><span class="when">2020.05 — 2020.12</span><div><h3>(주)블루인터내셔널 <span class="rank">주임</span></h3><p>명품 브랜드 메인배너, 플랫폼 광고 이미지, 매장 POP와 현수막.</p></div><span class="k">배너</span></div>
         <div class="job"><span class="when">2015.08 — 2020.02</span><div><h3>(주)상상투 <span class="rank">과장</span></h3><p>제품 상세페이지, 카페24 자사몰 디자인 관리, 상품 입출고와 포장.</p></div><span class="k">상세페이지</span></div>
@@ -453,25 +538,25 @@ body.lb-open{overflow:hidden}
   <div class="light" id="work">
     <section class="wsec in" id="detail" aria-labelledby="h-dp">
       <div class="w-head rv m-stag">
-        <div><span class="eyebrow">Detail page</span><h2 id="h-dp">E-Commerce<br>상세페이지</h2></div>
-        <p><span class="meta">(주)상상투 · 2019</span>고객이 스크롤을 내리기 전에 상품의 장점부터 눈에 들어오도록, 특장점을 가장 먼저 시각적으로 강조했습니다.</p>
+        <div><span class="eyebrow">Detail page</span><h2 id="h-dp">고객의 첫 질문에,<br>첫 화면으로 답하다</h2></div>
+        <p><span class="meta">(주)상상투 · 2019</span>상세페이지는 첫 화면에서 고객이 남을지 떠날지가 정해집니다. 상품마다 고객이 가장 먼저 확인하고 싶은 것을 찾아, 그 답을 첫 화면에 배치했습니다.</p>
       </div>
       <div class="dp-viewport rv m-right">
         <div class="dps">
           <article class="dp">
-            <a class="phone" href="images/sangsangtwo-trackpants.jpg" target="_blank" rel="noopener" style="--dur:46s;--delay:1.2s" aria-label="트레이닝 팬츠 2종 상세페이지 원본 새 창으로 보기">
-              <span class="screen"><img src="images/sangsangtwo-trackpants.jpg" alt="인아웃 트랙팬츠와 에어라이트 팬츠 상세페이지"></span><span class="open">원본 보기 ↗</span></a>
-            <div class="dp-text"><h3>트레이닝 팬츠 2종</h3><ul><li>액티비티 컷을 메인에 배치해 활동성을 한눈에</li></ul></div>
+            <a class="phone" href="images/sangsangtwo-trackpants.webp" target="_blank" rel="noopener" style="--dur:46s;--delay:1.2s" aria-label="트레이닝 팬츠 2종 상세페이지 원본 새 창으로 보기">
+              <span class="screen"><img src="images/sangsangtwo-trackpants.webp" alt="인아웃 트랙팬츠와 에어라이트 팬츠 상세페이지"><span class="first" aria-hidden="true"><b>첫 화면</b></span></span><span class="open">원본 보기 ↗</span></a>
+            <div class="dp-text"><h3>트레이닝 팬츠 2종</h3><ul class="qa"><li class="q">편하게 움직일 수 있을까?</li><li class="a">첫 화면에 액티비티 컷을 배치</li></ul></div>
           </article>
           <article class="dp">
-            <a class="phone" href="images/sangsangtwo-wide-slacks.jpg" target="_blank" rel="noopener" style="--dur:30s;--delay:.4s" aria-label="여성용 와이드 슬랙스 상세페이지 원본 새 창으로 보기">
-              <span class="screen"><img src="images/sangsangtwo-wide-slacks.jpg" alt="모직 와이드 슬랙스 상세페이지"></span><span class="open">원본 보기 ↗</span></a>
-            <div class="dp-text"><h3>여성용 와이드 슬랙스</h3><ul><li>차분한 톤으로 원단의 포근함을 그대로</li></ul></div>
+            <a class="phone" href="images/sangsangtwo-wide-slacks.webp" target="_blank" rel="noopener" style="--dur:30s;--delay:.4s" aria-label="여성용 와이드 슬랙스 상세페이지 원본 새 창으로 보기">
+              <span class="screen"><img src="images/sangsangtwo-wide-slacks.webp" alt="모직 와이드 슬랙스 상세페이지"><span class="first" aria-hidden="true"><b>첫 화면</b></span></span><span class="open">원본 보기 ↗</span></a>
+            <div class="dp-text"><h3>여성용 와이드 슬랙스</h3><ul class="qa"><li class="q">소재가 따뜻하고 포근할까?</li><li class="a">차분한 톤으로 원단의 포근함을 강조</li></ul></div>
           </article>
           <article class="dp">
-            <a class="phone" href="images/sangsangtwo-padding-vest.jpg" target="_blank" rel="noopener" style="--dur:38s;--delay:2s" aria-label="융털경량 패딩조끼 상세페이지 원본 새 창으로 보기">
-              <span class="screen"><img src="images/sangsangtwo-padding-vest.jpg" alt="융털경량 패딩조끼 상세페이지"></span><span class="open">원본 보기 ↗</span></a>
-            <div class="dp-text"><h3>융털경량 패딩조끼</h3><ul><li>보온성을 직관적으로 보여주는 시각 연출</li></ul></div>
+            <a class="phone" href="images/sangsangtwo-padding-vest.webp" target="_blank" rel="noopener" style="--dur:38s;--delay:2s" aria-label="융털경량 패딩조끼 상세페이지 원본 새 창으로 보기">
+              <span class="screen"><img src="images/sangsangtwo-padding-vest.webp" alt="융털경량 패딩조끼 상세페이지"><span class="first" aria-hidden="true"><b>첫 화면</b></span></span><span class="open">원본 보기 ↗</span></a>
+            <div class="dp-text"><h3>융털경량 패딩조끼</h3><ul class="qa"><li class="q">가벼운데 정말 따뜻할까?</li><li class="a">보온성을 한눈에 보여주는 비주얼 연출</li></ul></div>
           </article>
         </div>
       </div>
@@ -484,9 +569,58 @@ body.lb-open{overflow:hidden}
 
     <section class="wsec in" id="banner" aria-labelledby="h-bn">
       <div class="w-head rv m-stag">
-        <div><span class="eyebrow">Banner</span><h2 id="h-bn">작은 화면에서도,<br>상품이 먼저.</h2></div>
-        <p><span class="meta">(주)블루인터내셔널 · 2020</span>배너가 걸리는 지면마다 특성이 다르기에, 어떻게 하면 한 번 더 눈길을 끌 수 있을지 고민하며 만들었습니다.</p>
+        <div><span class="eyebrow">Banner</span><h2 id="h-bn">데이터를 활용한 디자인,<br>사후 비교분석까지</h2></div>
+        <p><span class="meta">(주)블루인터내셔널 · 2020</span>단순히 신상품이나 인기 제품이 아닌, 실제 데이터에 기반하여 작업하였습니다.</p>
       </div>
+      <!-- 배너 사례: 왼쪽 과정 3단계 / 오른쪽 검색창·그래프·실제 배너 -->
+      <article class="case rv">
+        <div>
+          <span class="tag">CASE · 검색 트렌드로 고른 메인 배너</span>
+          <h3>고객은 지금,<br>무엇을 찾고 있을까요?</h3>
+          <ol>
+            <li><b>01</b><strong>시장 전체 검색 트렌드 확인</strong><span>네이버 데이터랩으로 취급 브랜드들의 검색 추이를 꾸준히 살폈습니다.</span></li>
+            <li><b>02</b><strong>노출 브랜드 직접 선정</strong><span>브랜드 키워드 검색량을 통해 우선 순위로 작업할 브랜드를 선정하였습니다.</span></li>
+          </ol>
+        </div>
+        <div class="trend">
+          <div class="trend-box">
+            <div class="search">🔍 명품 브랜드 검색량 순위</div>
+            <!-- 브랜드별 검색량 막대 (예시). --w = 막대 길이, class="top" = 라임 하이라이트 -->
+            <ol class="rank">
+              <li class="top"><b>01</b><span>ami</span><i style="--w:100%"></i></li>
+              <li><b>02</b><span>Gucci</span><i style="--w:82%"></i></li>
+              <li><b>03</b><span>Moncler</span><i style="--w:68%"></i></li>
+              <li><b>04</b><span>Saint Laurent</span><i style="--w:54%"></i></li>
+              <li><b>05</b><span>Maison Margiela</span><i style="--w:41%"></i></li>
+            </ol>
+            <p class="note">브랜드별 검색량 순위 예시입니다 (실제 수치 아님)</p>
+          </div>
+          <div class="pick-arrow" aria-hidden="true">↓</div>   <!-- 검색량 → 배너 화살표 -->
+          <div class="pick"><img src="images/blue/ami-21ss.jpg" alt="ami 메인 배너" loading="lazy"></div>
+        </div>
+      </article>
+
+      <!-- 배너 결과: 카카오톡 채널 메시지 배너 형식별 클릭률 (숫자는 분석 자료 그대로)
+           막대 길이 --w 는 클릭률 ÷ 16 으로 맞춤 -->
+      <article class="result rv">
+        <div>
+          <span class="tag">RESULT · 카카오톡 채널 메시지 배너</span>
+          <h3>같은 시즌, 같은 채널.<br>배너 형식만 달랐습니다.</h3>
+          <p>발송마다 클릭률을 직접 집계해, 리스트형과 이미지형의 클릭률을 비교했습니다. 문구보다 이미지에 집중하는 것으로 클릭률을 높였습니다.</p>
+          <span class="big-num"><em>+20%</em></span>
+          <p>이전 방식 대비 평균 클릭률</p>
+        </div>
+        <div class="ctr">
+          <!-- 예시 배너: 리스트형 중 최저 / 이미지형 중 최고 -->
+          <div class="ctr-shots">
+            <figure><img src="images/blue/ctr-list-low.jpg" alt="와이드 리스트형 배너 예시" loading="lazy"><figcaption>리스트형 · 최저 <b>10.52%</b></figcaption></figure>
+            <figure class="win"><img src="images/blue/ctr-image-high.jpg" alt="와이드 이미지형 배너 예시" loading="lazy"><figcaption>이미지형 · 최고 <b>15.63%</b></figcaption></figure>
+          </div>
+          <div class="ctr-row"><strong>와이드 리스트형<small>발송 13회 · 평균 약 7,800건</small></strong><b>11.35%</b><span class="ctr-track"><i style="--w:71%"></i></span></div>
+          <div class="ctr-row win"><strong>와이드 이미지형<small>발송 6회 · 평균 약 8,000건</small></strong><b>13.63%</b><span class="ctr-track"><i style="--w:85%"></i></span></div>
+        </div>
+      </article>
+
       <div class="feed rv m-stag" id="feed">
         <button type="button" class="tile" data-i="0" data-brand="Gucci" data-title="21SS New Arrival" aria-label="Gucci 21SS New Arrival 배너 크게 보기"><img src="images/blue/gucci-21ss.jpg" alt="Gucci 21SS New Arrival 배너" loading="lazy"><span class="tc">Gucci</span></button>
         <button type="button" class="tile" data-i="1" data-brand="Saint Laurent" data-title="20FW Monogram" aria-label="Saint Laurent 20FW Monogram 배너 크게 보기"><img src="images/blue/saint-laurent-20fw.jpg" alt="Saint Laurent 20FW Monogram 배너" loading="lazy"><span class="tc">Saint Laurent</span></button>
@@ -511,7 +645,7 @@ body.lb-open{overflow:hidden}
 
     <section class="wsec in" id="web" aria-labelledby="h-web">
       <div class="w-head rv m-stag">
-        <div><span class="eyebrow">Website</span><h2 id="h-web">디자인한 사람이,<br>끝까지 짠 사이트.</h2></div>
+        <div><span class="eyebrow">Website</span><h2 id="h-web">디자인한 사람이,<br>끝까지 짠 사이트</h2></div>
         <p><span class="meta">(주)모던아크 · 에프앤지컨설팅그룹 · 2021–2023</span>각 업종의 고객 특성을 파악하고, 그들이 원하는 것이 무엇인지 고민하며 제작했습니다.</p>
       </div>
       <!-- 웹사이트 쇼케이스: 사이트별 색 카드 + PC/모바일 화면 겹침 (화면은 자동 스크롤, 마우스 올리면 멈춤) -->
@@ -526,8 +660,8 @@ body.lb-open{overflow:hidden}
             <a class="go" href="arkverse/index.html" target="_blank" rel="noopener">사이트 열기 ↗</a>
           </div>
           <div class="b-devices">
-            <div class="b-desk"><div class="pan" style="--t:45s"><img src="images/arkverse-copy.jpg" alt="Arkverse PC 화면 전체" loading="lazy"></div></div>
-            <div class="b-phone"><div class="pan" style="--t:55s"><img src="images/arkverse-copy-m.jpg" alt="Arkverse 모바일 화면 전체" loading="lazy"></div></div>
+            <div class="b-desk"><div class="pan" style="--t:45s"><img src="images/arkverse-copy.webp" alt="Arkverse PC 화면 전체" loading="lazy"></div></div>
+            <div class="b-phone"><div class="pan" style="--t:55s"><img src="images/arkverse-copy-m.webp" alt="Arkverse 모바일 화면 전체" loading="lazy"></div></div>
           </div>
         </article>
 
@@ -541,8 +675,8 @@ body.lb-open{overflow:hidden}
             <a class="go" href="fng/index.html" target="_blank" rel="noopener">사이트 열기 ↗</a>
           </div>
           <div class="b-devices">
-            <div class="b-desk"><div class="pan" style="--t:25s"><img src="images/fng-copy.jpg" alt="FEAR &amp; GREED PC 화면 전체" loading="lazy"></div></div>
-            <div class="b-phone"><div class="pan" style="--t:30s"><img src="images/fng-copy-m.jpg" alt="FEAR &amp; GREED 모바일 화면 전체" loading="lazy"></div></div>
+            <div class="b-desk"><div class="pan" style="--t:25s"><img src="images/fng-copy.webp" alt="FEAR &amp; GREED PC 화면 전체" loading="lazy"></div></div>
+            <div class="b-phone"><div class="pan" style="--t:30s"><img src="images/fng-copy-m.webp" alt="FEAR &amp; GREED 모바일 화면 전체" loading="lazy"></div></div>
           </div>
         </article>
       </div>
@@ -561,16 +695,12 @@ body.lb-open{overflow:hidden}
 <footer class="contact" id="contact" aria-labelledby="h-ct">
   <div class="in">
     <div class="ct">
-      <div class="rv m-blur"><span class="eyebrow">Contact</span><h2 id="h-ct">Let's<br>work</h2><p>디자인만 하는 사람보다, 일이 굴러가게 만들 사람이 필요하다면 연락 주세요.</p></div>
-      <div class="mailbox rv m-zoom">
-        <label for="mail">이메일</label>
-        <div class="mailrow"><a id="mail" href="mailto:gksdbs12@naver.com">gksdbs12@naver.com</a><button type="button" id="copy">주소 복사</button></div>
-        <div class="note"><span>이력서는 메일로 요청하시면 PDF로 보내드려요</span><span>상세페이지, 배너, Webflow 사이트, 영상 편집</span></div>
-        <a class="cta kr" href="mailto:gksdbs12@naver.com">메일 보내기 <i>↗</i></a>
+      <div class="rv m-blur"><span class="eyebrow">Contact</span><h2 id="h-ct">Let's<br>work</h2><p>디자인만 하는 사람보다, 일이 굴러가게 만들 사람이 필요하다면 연락 주세요.</p>
+        <div class="mailrow"><a id="mail" href="mailto:gksdbs12@naver.com">gksdbs12@naver.com</a><button type="button" id="copy">주소 복사</button></div>   <!-- 메일 주소 + 복사 버튼 -->
       </div>
     </div>
     <div class="foot rv">
-      <img class="mark" src="logo/han-logo-light.svg" alt="HAN">
+      <img class="mark" src="logo/han-logo-dark.svg" alt="HAN">
       <span>한윤형 · 웹디자이너<br>상세페이지부터 웹사이트까지, 화면 하나를 끝까지.</span>
       <span>© 2026 · <a href="#top">맨 위로 ↑</a></span>
     </div>
@@ -584,6 +714,14 @@ document.documentElement.classList.add('js');
   var nav=document.getElementById('nav');
   function f(){nav.classList.toggle('stuck',scrollY>20)}
   addEventListener('scroll',f,{passive:true}); f();
+})();
+
+/* 모바일 메뉴: 버튼을 누르면 열고 닫기, 메뉴 항목을 누르면 닫기 */
+(function(){
+  var nav=document.getElementById('nav'), btn=document.getElementById('burger');
+  function set(open){ nav.classList.toggle('menu-open',open); btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기'); }
+  btn.addEventListener('click',function(){ set(!nav.classList.contains('menu-open')); });
+  document.querySelectorAll('#menu a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
 })();
 
 (function(){
@@ -601,13 +739,12 @@ document.documentElement.classList.add('js');
 
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
 
-  /* 나타나기: 화면 아래 10% 안쪽까지 들어오면 */
-  var show=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('on'); })},{rootMargin:'0px 0px -10% 0px',threshold:0});
-  /* 큰 카드(m-clip)는 화면에 들어오자마자 */
-  var showNow=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('on'); })},{threshold:0});
-  /* 초기화: 화면 밖으로 완전히 나가면 다시 숨겨 두기 → 돌아오면 또 나타남 */
-  var hide=new IntersectionObserver(function(es){es.forEach(function(e){ if(!e.isIntersecting) e.target.classList.remove('on'); })},{threshold:0});
-  els.forEach(function(e){ (e.classList.contains('m-clip') || e.classList.contains('foot') ? showNow : show).observe(e);   /* 큰 카드와 맨 아래 줄은 화면에 들어오자마자 (맨 아래는 화면 아래 10% 안에 머물러서 안 보였음) */ hide.observe(e); });
+  /* 나타나기: 화면 아래 10% 안쪽까지 들어오면 → 한 번 나타나면 끝 (다시 숨기지 않음) */
+  function once(e,o){ if(e.isIntersecting){ e.target.classList.add('on'); o.unobserve(e.target); } }
+  var show=new IntersectionObserver(function(es,o){es.forEach(function(e){ once(e,o); })},{rootMargin:'0px 0px -10% 0px',threshold:0});
+  /* 큰 카드(m-clip)와 맨 아래 줄은 화면에 들어오자마자 */
+  var showNow=new IntersectionObserver(function(es,o){es.forEach(function(e){ once(e,o); })},{threshold:0});
+  els.forEach(function(e){ (e.classList.contains('m-clip') || e.classList.contains('foot') ? showNow : show).observe(e); });
 })();
 
 /* about 키워드: 2.2초마다 다음 업무로 굴리고, 그 업무의 분야 칸을 켜요.
@@ -648,7 +785,7 @@ document.documentElement.classList.add('js');
   var btn=document.getElementById('copy'), mail=document.getElementById('mail');
   btn.addEventListener('click',function(){
     var t=mail.textContent;
-    function sel(){var r=document.createRange();r.selectNodeContents(mail);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='선택됨';}
+    function sel(){var r=document.createRange();r.selectNodeContents(mail);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='선택됨';setTimeout(function(){btn.textContent='주소 복사'},1600);}
     try{navigator.clipboard.writeText(t).then(function(){btn.textContent='복사됨';setTimeout(function(){btn.textContent='주소 복사'},1600)},sel);}catch(e){sel();}
   });
 })();
