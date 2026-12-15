@@ -20,7 +20,7 @@
 /* ---------- 기본 설정 ---------- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { font-family: var(--font); color: var(--text); line-height: 1.7; word-break: keep-all; }
+body { font-family: var(--font); color: var(--text); line-height: 1.7; word-break: keep-all; background: var(--white, #fff); }   /* 흰 배경을 명시: 다크 모드 브라우저에서도 글자가 잘 보이게 */
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
@@ -1140,7 +1140,7 @@ ul { list-style: none; }
   .pro-list label, .pro-preview a { flex: 0 0 130px; scroll-snap-align: start; }
   .pro-list b, .pro-preview b { font-size: 16px; }
   .pro-list small, .pro-preview small { font-size: 12px; }
-  .pro-list .pro-field, .pro-preview .pro-field { font-size: 10px; }
+  .pro-list .pro-field, .pro-preview .pro-field { font-size: 11px; }
   .pro-preview img { filter: none; }       /* 모바일은 마우스오버가 없어서 처음부터 컬러 */
   .pros-page { padding: 60px 0 80px; }
   .pro-panel { grid-template-columns: 1fr; }
@@ -1167,6 +1167,7 @@ ul { list-style: none; }
   .top-btn { margin-left: 0; }
 
   .float-btn { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+  .footer { padding-bottom: 96px; }   /* 떠 있는 메일 버튼(56px)이 저작권 문구를 가리지 않게 아래 여백 */
   .float-btn img { width: 30px; }
   .reveal { transition-delay: 0s; }
 }

@@ -22,7 +22,7 @@
         <img src="images/logo.png" alt="Arkverse">
       </a>
 
-      <nav class="menu">
+      <nav class="menu" id="menu">
         <a href="#about">About</a>
         <a href="#nft">ARK NFT</a>
         <a href="#token">Token</a>
@@ -30,6 +30,8 @@
         <a href="#team">Team</a>
         <a href="#faq">FAQ</a>
       </nav>
+      <!-- 태블릿·모바일 메뉴 버튼 (☰). 누르면 위 메뉴가 아래로 펼쳐져요 -->
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span></button>
 
     </div>
   </header>
@@ -413,9 +415,20 @@
     const header = document.querySelector('.header');
     function checkScroll() {
       header.classList.toggle('scrolled', window.scrollY > 10);
+      document.querySelector('.to-top').classList.toggle('show', window.scrollY > 500);   /* 500px 넘게 내리면 ↑ 버튼 보이기 */
     }
     window.addEventListener('scroll', checkScroll);
     checkScroll();
+
+    /* 태블릿·모바일 메뉴: ☰ 버튼을 누르면 열고 닫아요. 메뉴를 누르면 자동으로 닫혀요. */
+    const menuBtn = document.querySelector('.menu-btn');
+    function setMenu(open) {
+      header.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    }
+    menuBtn.addEventListener('click', function () { setMenu(!header.classList.contains('menu-open')); });
+    document.querySelectorAll('.menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
     /* 모바일 NFT 슬라이드: 이미지 수만큼 점을 만들고, 보고 있는 이미지의 점을 칠해요.
        점을 누르면 그 이미지로 넘어가요. */

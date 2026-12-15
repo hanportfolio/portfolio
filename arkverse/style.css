@@ -716,7 +716,18 @@ ul, ol {
    태블릿 (1024px 이하)
    ========================================================= */
 @media (max-width: 1024px) {
-  .menu { display: none; }          /* 메뉴 숨기기 */
+  /* 태블릿·모바일: 메뉴는 숨기고 ☰ 버튼으로 열어요 */
+  .menu { display: none; }
+  .header.menu-open { background: rgba(6, 18, 29, 0.97); border-bottom-color: var(--line); }
+  .header.menu-open .menu {
+    display: flex; flex-direction: column; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    padding: 8px 24px 20px;
+    background: rgba(6, 18, 29, 0.97);
+    border-bottom: 1px solid var(--line);
+  }
+  .header.menu-open .menu a { padding: 15px 0; font-size: 17px; color: var(--white); border-bottom: 1px solid var(--line); }
+  .header.menu-open .menu a::after { display: none; }
   .grid-4, .roadmap { grid-template-columns: repeat(2, 1fr); }
   .grid-5 { grid-template-columns: repeat(3, 1fr); }
   .title { font-size: 40px; }
@@ -742,7 +753,7 @@ ul, ol {
   .hero-buttons { flex-direction: column; }
   .member img { width: 110px; height: 110px; }
   .gallery-banner img { height: 200px; }
-  .gallery-text { left: 20px; bottom: 20px; font-size: 20px; }
+  .gallery-text { left: 20px; right: 20px; bottom: 20px; font-size: 18px; line-height: 1.35; }   /* 좌우 여백 20px: 글자가 카드 끝에 닿지 않게 */
   .section-bg { background-attachment: scroll; }  /* 모바일은 배경 고정 끄기 */
   .card { padding: 26px 18px; }
   .grid-4 { gap: 14px; }
@@ -926,3 +937,49 @@ ul, ol {
 
 /* 옆에서 들어오는 모션 때문에 가로 스크롤이 생기지 않게 */
 html, body { overflow-x: clip; }
+
+
+/* ===================================================
+   메뉴 버튼 (☰) — 태블릿·모바일에서만 보여요 (위 1024px 규칙 참고)
+   가운데 선(span) + 위·아래 선(::before, ::after). 열리면 X 모양
+   =================================================== */
+.menu-btn {
+  display: none;
+  position: relative;
+  width: 44px; height: 44px;
+  margin-right: -10px;
+  border: 0; background: none; cursor: pointer;
+}
+.menu-btn span,
+.menu-btn span::before,
+.menu-btn span::after {
+  position: absolute; left: 11px;
+  width: 22px; height: 2px;
+  border-radius: 2px;
+  background: var(--white);
+  transition: 0.3s;
+}
+.menu-btn span { top: 21px; }
+.menu-btn span::before,
+.menu-btn span::after { content: ""; left: 0; }
+.menu-btn span::before { top: -7px; }
+.menu-btn span::after { top: 7px; }
+.header.menu-open .menu-btn span { background: transparent; }
+.header.menu-open .menu-btn span::before { top: 0; transform: rotate(45deg); }
+.header.menu-open .menu-btn span::after { top: 0; transform: rotate(-45deg); }
+@media (max-width: 1024px) { .menu-btn { display: block; } }   /* 태블릿·모바일에서 버튼 보이기 */
+
+/* 맨 위로(↑) 버튼: 처음엔 숨기고, 스크롤을 조금 내리면 나타나요 (class="show"는 index.html script가 붙여요) */
+.to-top { opacity: 0; visibility: hidden; translate: 0 12px; }
+.to-top.show { opacity: 1; visibility: visible; translate: 0 0; }
+
+/* NFT 점: 보이는 점은 그대로 작게, 손가락으로 누르는 영역만 위아래·양옆으로 넓혀요 */
+.nft-dots button { position: relative; }
+.nft-dots button::before { content: ""; position: absolute; inset: -14px -4px; }   /* 위아래 14px, 양옆 4px (점 사이 간격 8px의 절반) */
+
+/* 태블릿 세로(561~768px): 카드가 한 줄에 하나씩 너무 넓게 늘어지지 않게 두 칸으로.
+   개수가 홀수면 마지막 카드는 가로 전체를 써요. (560px 이하 폰은 한 칸 그대로) */
+@media (min-width: 561px) and (max-width: 768px) {
+  .grid-2, .grid-3:not(.team) { grid-template-columns: repeat(2, 1fr); }
+  .grid-3:not(.team) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
