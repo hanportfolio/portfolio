@@ -234,7 +234,16 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .result h3{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.3;margin:14px 0 16px}
 .result p{color:#a6ab9d;font-size:.95rem}
 .result .big-num{display:block;margin:26px 0 -4px;font-family:var(--sans);font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:1}   /* 아래 여백 -4px: 숫자와 "이전 방식 대비~" 문구를 가깝게 */
-.result .big-num em{font-style:normal;color:var(--lime)}   /* +20% 숫자를 포인트 컬러(라임)로 */
+.result .big-num em{font-style:normal;color:var(--lime)}   /* +30% 숫자를 포인트 컬러(라임)로 */
+/* 문제점 인식 → 개선점: 두 줄 박스, 사이에 ↓ 화살표 */
+.ctr-why{display:grid;gap:22px;margin:24px 0 0}
+.ctr-why div{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 18px;border:1px solid #2c3127;border-radius:14px}
+.ctr-why div+div{border-color:var(--lime)}
+.ctr-why div+div::before{content:"↓";position:absolute;left:50%;top:-20px;transform:translateX(-50%);color:var(--lime);font-size:.9rem;line-height:1}
+.ctr-why dt{font-size:.8rem;font-weight:700;color:#8b8f86}
+.ctr-why div+div dt{color:var(--lime)}
+.ctr-why dd{margin:0;font-size:.9rem;line-height:1.55;color:#c9ccc2}
+@media (max-width:760px){.ctr-why div{grid-template-columns:1fr;gap:4px}}   /* 모바일: 라벨을 문구 위로 */
 .ctr{display:grid;gap:26px;min-width:0}
 .ctr-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}   /* 높이가 달라도 아래 글씨 줄이 맞게 */
 .ctr-shots figure{margin:0;display:grid;gap:8px}
@@ -253,6 +262,28 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .ctr-row.win b{color:var(--lime)}
 .result.on .ctr-track i{transform:scaleX(1)}   /* 화면에 들어오면 막대가 차오름 */
 @media (prefers-reduced-motion:reduce){.ctr-track i{transition:none;transform:none}}
+/* 발송별 데이터 표: 결과 카드 맨 아래 가로 전체. 버튼(summary)을 누르면 펼쳐져요 */
+.ctr-data{grid-column:1/-1;border-top:1px solid #2c3127;padding-top:22px;margin-top:-8px}
+.ctr-data summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:10px 18px;border:1px solid #4a4f43;border-radius:999px;font-size:.9rem;font-weight:600;transition:border-color .2s}
+.ctr-data summary::-webkit-details-marker{display:none}
+.ctr-data summary::after{content:"+";font-family:var(--sans);font-size:1.1rem;line-height:1;color:var(--lime)}
+.ctr-data[open] summary::after{content:"−"}
+.ctr-data summary:hover{border-color:var(--lime)}
+.ctr-data summary span{font-family:var(--sans);font-size:.8rem;color:#8b8f86;font-weight:500}
+.ctr-tables{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.ctr-data table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.ctr-data caption{text-align:left;font-weight:700;padding-bottom:10px}
+.ctr-data th{font-size:.78rem;font-weight:500;color:#8b8f86;padding:0 8px 8px;border-bottom:1px solid #4a4f43}
+.ctr-data td{padding:8px;border-bottom:1px solid #23271f;color:#c9ccc2}
+.ctr-data th,.ctr-data td{text-align:right}
+.ctr-data th:first-child,.ctr-data td:first-child{text-align:left;padding-left:0}
+.ctr-data th:last-child,.ctr-data td:last-child{padding-right:0}
+.ctr-data td:last-child{font-family:var(--sans);font-weight:600;color:var(--white)}
+.ctr-data tr.best td:last-child{color:var(--lime)}   /* 그 형식 최고 클릭률 */
+.ctr-data tfoot td{border-bottom:0;border-top:1px solid #4a4f43;font-weight:700;color:var(--white)}
+.ctr-data table.win tfoot td:last-child{color:var(--lime)}   /* 이미지형 평균 강조 */
+.ctr-note{margin-top:14px;font-size:.8rem !important;color:#8b8f86 !important}
+@media (max-width:760px){.ctr-tables{grid-template-columns:1fr}.ctr-data table{font-size:.85rem}}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:max(60px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));touch-action:pan-y;color:#fff}
@@ -640,19 +671,65 @@ body.lb-open{overflow:hidden}
         <div>
           <span class="tag">RESULT · 카카오톡 채널 메시지 배너</span>
           <h3>같은 시즌, 같은 채널.<br>배너 형식만 달랐습니다.</h3>
-          <p>발송마다 클릭률을 직접 집계해, 리스트형과 이미지형의 클릭률을 비교했습니다. 문구보다 이미지에 집중하는 것으로 클릭률을 높였습니다.</p>
-          <span class="big-num"><em>+20%</em></span>
-          <p>이전 방식 대비 평균 클릭률</p>
+          <!-- 문제점 인식 → 개선점 (문구는 여기서 바로 고치면 돼요) -->
+          <dl class="ctr-why">
+            <div><dt>문제점 인식</dt><dd>리스트형은 단순 크롭컷 사용과 문구가 많아 시선이 분산되고, 클릭률이 10~12%대에 머물렀습니다.</dd></div>
+            <div><dt>개선점</dt><dd>문구를 줄이고 브랜드 이미지를 크게 보여주는 이미지형으로 바꿔, 한눈에 브랜드가 보이게 했습니다.</dd></div>
+          </dl>
+          <span class="big-num"><em>+30%</em></span>
+          <p>개선 후 평균 클릭률 상승</p>
         </div>
         <div class="ctr">
           <!-- 예시 배너: 리스트형 중 최저 / 이미지형 중 최고 -->
           <div class="ctr-shots">
-            <figure><img src="images/blue/ctr-list-low.jpg" alt="와이드 리스트형 배너 예시" loading="lazy"><figcaption>리스트형 · 최저 <b>10.52%</b></figcaption></figure>
-            <figure class="win"><img src="images/blue/ctr-image-high.jpg" alt="와이드 이미지형 배너 예시" loading="lazy"><figcaption>이미지형 · 최고 <b>15.63%</b></figcaption></figure>
+            <figure><img src="images/blue/ctr-list-low.jpg" alt="와이드 리스트형 배너 예시" loading="lazy"><figcaption>리스트형 · 최저 클릭률 <b>10.52%</b></figcaption></figure>
+            <figure class="win"><img src="images/blue/ctr-image-high.jpg" alt="와이드 이미지형 배너 예시 (Moncler · Thom Browne)" loading="lazy"><figcaption>이미지형 · 최고 클릭률 <b>16.77%</b></figcaption></figure>
           </div>
-          <div class="ctr-row"><strong>와이드 리스트형<small>발송 13회 · 평균 약 7,800건</small></strong><b>11.35%</b><span class="ctr-track"><i style="--w:71%"></i></span></div>
-          <div class="ctr-row win"><strong>와이드 이미지형<small>발송 6회 · 평균 약 8,000건</small></strong><b>13.63%</b><span class="ctr-track"><i style="--w:85%"></i></span></div>
+          <div class="ctr-row"><strong>와이드 리스트형<small>평균 발송 7,820건 · 평균 클릭 887건</small></strong><b>11.35%</b><span class="ctr-track"><i style="--w:71%"></i></span></div>
+          <div class="ctr-row win"><strong>와이드 이미지형<small>평균 발송 8,003건 · 평균 클릭 1,183건</small></strong><b>14.80%</b><span class="ctr-track"><i style="--w:93%"></i></span></div>
         </div>
+
+        <!-- 발송별 데이터 표 (분석 자료 그대로). 누르면 펼쳐져요. 처음부터 펼쳐두려면 <details> 를 <details open> 으로.
+             class="best" = 그 형식에서 가장 높은 클릭률 (라임색) -->
+        <details class="ctr-data">
+          <summary>발송별 데이터 보기 <span>19회</span></summary>
+          <div class="ctr-tables">
+            <table>
+              <caption>와이드 리스트형 · 13회</caption>
+              <thead><tr><th>회차</th><th>발송</th><th>클릭</th><th>클릭률</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>8,039</td><td>890</td><td>11.07%</td></tr>
+                <tr><td>2</td><td>7,994</td><td>870</td><td>10.88%</td></tr>
+                <tr><td>3</td><td>7,975</td><td>841</td><td>10.55%</td></tr>
+                <tr><td>4</td><td>7,952</td><td>902</td><td>11.34%</td></tr>
+                <tr><td>5</td><td>7,935</td><td>932</td><td>11.75%</td></tr>
+                <tr><td>6</td><td>7,801</td><td>922</td><td>11.82%</td></tr>
+                <tr><td>7</td><td>7,783</td><td>865</td><td>11.11%</td></tr>
+                <tr><td>8</td><td>7,766</td><td>949</td><td>12.22%</td></tr>
+                <tr class="best"><td>9</td><td>7,708</td><td>985</td><td>12.78%</td></tr>
+                <tr><td>10</td><td>7,701</td><td>864</td><td>11.22%</td></tr>
+                <tr><td>11</td><td>7,689</td><td>809</td><td>10.52%</td></tr>
+                <tr><td>12</td><td>7,671</td><td>807</td><td>10.52%</td></tr>
+                <tr><td>13</td><td>7,646</td><td>900</td><td>11.77%</td></tr>
+              </tbody>
+              <tfoot><tr><td>평균</td><td>7,820</td><td>887</td><td>11.35%</td></tr></tfoot>
+            </table>
+            <table class="win">
+              <caption>와이드 이미지형 · 6회</caption>
+              <thead><tr><th>회차</th><th>발송</th><th>클릭</th><th>클릭률</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>7,720</td><td>1,156</td><td>14.97%</td></tr>
+                <tr class="best"><td>2</td><td>7,816</td><td>1,311</td><td>16.77%</td></tr>
+                <tr><td>3</td><td>7,991</td><td>1,193</td><td>14.93%</td></tr>
+                <tr><td>4</td><td>8,056</td><td>1,165</td><td>14.46%</td></tr>
+                <tr><td>5</td><td>8,206</td><td>1,135</td><td>13.83%</td></tr>
+                <tr><td>6</td><td>8,231</td><td>1,139</td><td>13.84%</td></tr>
+              </tbody>
+              <tfoot><tr><td>평균</td><td>8,003</td><td>1,183</td><td>14.80%</td></tr></tfoot>
+            </table>
+          </div>
+          <p class="ctr-note">평균 클릭률은 회차별 클릭률의 평균입니다.</p>
+        </details>
       </article>
 
       <div class="feed rv m-stag" id="feed">
