@@ -6,11 +6,11 @@
 <title>한윤형 — Web Designer</title>
 <link rel="icon" href="logo/han-favicon.svg" type="image/svg+xml">   <!-- 브라우저 탭 아이콘 -->
 <!-- 링크 공유 미리보기 (카톡·슬랙·페이스북 등). 이미지는 인터넷 주소 전체로 적어야 함 -->
-<meta name="description" content="디자인하기 전에, 이유부터 찾습니다. 상세페이지, 배너, 웹사이트까지 9년 차 웹디자이너 한윤형의 포트폴리오.">
+<meta name="description" content="디자인하기 전에, 이유부터 찾습니다. 상세페이지, 배너, 웹사이트까지. 웹디자이너 한윤형의 포트폴리오.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanportfolio.github.io/portfolio/">
 <meta property="og:title" content="한윤형 — Web Designer">
-<meta property="og:description" content="디자인하기 전에, 이유부터 찾습니다. 상세페이지, 배너, 웹사이트까지 9년 차 웹디자이너 포트폴리오.">
+<meta property="og:description" content="디자인하기 전에, 이유부터 찾습니다. 상세페이지, 배너, 웹사이트까지. 웹디자이너 한윤형의 포트폴리오.">
 <meta property="og:image" content="https://hanportfolio.github.io/portfolio/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -71,6 +71,19 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .menu{display:flex;gap:34px;font-size:.95rem;font-weight:500}
 .menu a{text-decoration:none;opacity:.8}
 .menu a:hover{opacity:1;color:var(--lime)}
+/* 2레벨 메뉴 (PC): 1레벨에 마우스를 올리거나 키보드로 들어가면 아래로 펼쳐짐 */
+.m-item{position:relative;padding:24px 0;margin:-24px 0}   /* 위아래 여백 = 마우스가 2레벨로 내려갈 때 끊기지 않게 */
+.m-sub{position:absolute;top:100%;left:50%;display:grid;min-width:150px;padding:8px;background:rgba(5,6,5,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:14px;opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility .2s}
+.m-item:hover .m-sub,.m-item:focus-within .m-sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.m-sub a{padding:8px 12px;border-radius:8px;font-size:.88rem;white-space:nowrap}
+.m-sub a:hover{background:rgba(198,244,50,.08)}
+/* 1레벨 · 2레벨 모양 구분 */
+.m-item>a{font-weight:600}   /* 1레벨: 굵게 */
+.m-item:has(.m-sub)>a::after{content:"";display:inline-block;width:5px;height:5px;margin-left:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s}   /* 2레벨이 있으면 작은 ▾ */
+.m-item:hover>a::after,.m-item:focus-within>a::after{transform:translateY(0) rotate(-135deg)}
+.m-sub a{font-weight:400;color:#c3c7bc}   /* 2레벨: 얇고 회색 */
+.m-sub a::before{content:"";display:inline-block;width:8px;height:1px;margin-right:8px;background:var(--lime);vertical-align:middle}   /* 2레벨 앞 라임 짧은 줄 */
+.m-sub a:hover{color:var(--lime)}
 .talk{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;border:1px solid var(--lime);color:var(--lime);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.04em}
 .talk:hover{background:var(--lime);color:var(--ink)}
 /* 모바일 메뉴 버튼 (≡ → ✕) */
@@ -90,11 +103,11 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
 
 /* about */
-.about{padding-block:clamp(90px,11vw,150px) clamp(70px,9vw,120px);overflow:hidden;background:var(--light);color:var(--ink);color-scheme:light;border-radius:36px 36px 0 0}   /* 밝은 톤 */
+.about{padding-block:clamp(90px,11vw,150px) clamp(48px,6vw,80px);overflow:hidden;background:var(--light);color:var(--ink);color-scheme:light;border-radius:36px 36px 0 0}   /* 밝은 톤 */
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;font-weight:600;color:var(--lime);margin-bottom:22px;letter-spacing:.02em}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
-.light .eyebrow,.about .eyebrow{color:var(--ink)}
-.light .eyebrow::before,.about .eyebrow::before{background:var(--ink);box-shadow:none}
+.light .eyebrow,.about .eyebrow,.career .eyebrow{color:var(--ink)}
+.light .eyebrow::before,.about .eyebrow::before,.career .eyebrow::before{background:var(--ink);box-shadow:none}
 .about h2{font-family:var(--kr);font-size:clamp(1.7rem,3.6vw,3.2rem);font-weight:700;letter-spacing:-.035em;line-height:1.3;max-width:24em}
 .about h2 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime) 58%)}   /* 라임 형광펜 */
 /* about 키워드: "I make ___" 슬롯 롤링 + 분야 보드 4칸
@@ -124,11 +137,6 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .cell li.now{font-weight:800}
 @media (max-width:860px){.board{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.board{gap:10px}.cell{padding:18px 16px;border-radius:18px}.cell ul{font-size:.88rem}}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-l);border:1px solid var(--line-l);border-radius:22px;overflow:hidden;margin-top:clamp(56px,7vw,96px)}
-.stat{background:#fff;padding:28px 26px;display:grid;gap:6px}
-.stat b{font-size:clamp(2rem,3.6vw,3.2rem);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.stat b small{font-size:.45em;font-weight:600;margin-left:4px;color:#5c8a00;font-family:var(--kr)}
-.stat span{font-family:var(--kr);font-size:.9rem;color:#5d6256}
 
 /* section heads (Career 섹션 제목에서 사용) */
 .sv-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
@@ -235,23 +243,28 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .result p{color:#a6ab9d;font-size:.95rem}
 .result .big-num{display:block;margin:26px 0 -4px;font-family:var(--sans);font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:1}   /* 아래 여백 -4px: 숫자와 "이전 방식 대비~" 문구를 가깝게 */
 .result .big-num em{font-style:normal;color:var(--lime)}   /* +30% 숫자를 포인트 컬러(라임)로 */
-/* 문제점 인식 → 개선점: 두 줄 박스, 사이에 ↓ 화살표 */
-.ctr-why{display:grid;gap:22px;margin:24px 0 0}
-.ctr-why div{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 18px;border:1px solid #2c3127;border-radius:14px}
-.ctr-why div+div{border-color:var(--lime)}
-.ctr-why div+div::before{content:"↓";position:absolute;left:50%;top:-20px;transform:translateX(-50%);color:var(--lime);font-size:.9rem;line-height:1}
-.ctr-why dt{font-size:.8rem;font-weight:700;color:#8b8f86}
-.ctr-why div+div dt{color:var(--lime)}
-.ctr-why dd{margin:0;font-size:.9rem;line-height:1.55;color:#c9ccc2}
-@media (max-width:760px){.ctr-why div{grid-template-columns:1fr;gap:4px}}   /* 모바일: 라벨을 문구 위로 */
+/* 비교: [리스트형 이미지 + 문제점 인식] → [이미지형 이미지 + 개선점]
+   subgrid: 양쪽 이미지 높이가 달라도 아래 글씨·박스 줄이 맞게 */
 .ctr{display:grid;gap:26px;min-width:0}
-.ctr-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}   /* 높이가 달라도 아래 글씨 줄이 맞게 */
-.ctr-shots figure{margin:0;display:grid;gap:8px}
-.ctr-shots img{width:100%;border-radius:14px;border:1px solid #2c3127}
-.ctr-shots figcaption{font-size:.82rem;color:#8b8f86}
-.ctr-shots b{font-family:var(--sans);color:var(--white)}
-.ctr-shots .win img{border:2px solid var(--lime)}   /* 최고 클릭률 배너 라임 테두리 */
-.ctr-shots .win b{color:var(--lime)}
+.ctr-compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px}
+.ctr-step{margin:0;display:grid;grid-column:1;grid-row:1/4;grid-template-rows:subgrid;row-gap:8px}
+.ctr-step img{align-self:end;width:100%;border-radius:14px;border:1px solid #2c3127}
+.ctr-step figcaption{font-size:.82rem;color:#8b8f86}
+.ctr-step figcaption b{font-family:var(--sans);color:var(--white)}
+.ctr-step dl{margin:6px 0 0;padding:14px 16px;border:1px solid #2c3127;border-radius:14px}
+.ctr-step dt{font-size:.8rem;font-weight:700;color:#8b8f86;margin-bottom:4px}
+.ctr-step dd{margin:0;font-size:.88rem;line-height:1.55;color:#c9ccc2}
+.ctr-step.win{grid-column:3}
+.ctr-step.win img{border:2px solid var(--lime)}   /* 개선 후: 라임 테두리 */
+.ctr-step.win b,.ctr-step.win dt{color:var(--lime)}
+.ctr-step.win dl{border-color:var(--lime)}
+.ctr-arrow{grid-column:2;grid-row:1/4;align-self:center;animation-name:nudge-x}   /* 가운데 → 화살표: 모양은 검색 트렌드 화살표(.pick-arrow)와 같음, 좌우로 움직임 */
+@keyframes nudge-x{50%{transform:translateX(5px)}}
+@media (max-width:760px){   /* 모바일: 위아래로 쌓고 화살표는 ↓ */
+  .ctr-compare{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:14px}
+  .ctr-step,.ctr-step.win{grid-column:1;grid-row:auto;grid-template-rows:none}
+  .ctr-arrow{grid-column:1;grid-row:auto;justify-self:center;rotate:90deg}
+}
 .ctr-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end}
 .ctr-row strong{font-size:1rem}
 .ctr-row small{display:block;font-size:.8rem;color:#8b8f86;font-weight:400}
@@ -318,18 +331,36 @@ body.lb-open{overflow:hidden}
 .site-info p{grid-column:1/-1;font-family:var(--kr);color:#5d6256;font-size:.95rem}
 
 /* career */
-.career{background:var(--light);color:var(--white);padding-block:0 clamp(20px,3vw,40px)}   /* 밝은 바탕 위에 */
-.career>.in{width:calc(100% - 2 * var(--pad));max-width:1320px;background:var(--ink);border-radius:32px;padding:clamp(40px,5vw,70px) clamp(28px,6.5vw,100px)}   /* 짙은 카드 (두 번째 값 = 좌우 안쪽 여백) */
+.career{background:var(--light);color:var(--ink);color-scheme:light;padding-block:0 clamp(40px,5vw,70px);margin-top:-1px}   /* About과 같은 밝은 바탕, 박스 없이 이어짐 */
 .career .sv-head{margin-bottom:24px}
+/* 프로필: Career 맨 위 (HAN 마크 · 이름·정보) */
+.profile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-bottom:clamp(32px,4vw,48px);margin-bottom:clamp(32px,4vw,48px);border-bottom:1px solid var(--line-l)}
+.pf-mark{width:clamp(84px,9vw,112px);aspect-ratio:1;border-radius:50%;background:var(--ink);border:2px solid var(--lime);display:grid;place-items:center;color:var(--lime);font:800 clamp(1.2rem,2vw,1.5rem) var(--sans)}
+.pf-name{font:700 clamp(1.6rem,2.6vw,2.2rem)/1.2 var(--kr);letter-spacing:-.04em}
+.pf-role{color:#5c8a00;font:600 .95rem var(--sans);margin:4px 0 14px}
+.pf-info{display:flex;flex-wrap:wrap;row-gap:6px;color:#5d6256;font-family:var(--kr);font-size:.92rem}
+.pf-info span+span::before{content:"·";color:#5c8a00;margin:0 10px}   /* 정보 사이 점 */
+.pf-mail{margin-top:6px;font-size:.92rem}
+.pf-mail a{color:#5d6256;text-decoration:none}
+.pf-mail a:hover{color:var(--ink);text-decoration:underline}
+@media (max-width:760px){   /* 모바일: 한 줄로 쌓고, 정보는 줄마다 하나씩 */
+  .profile{grid-template-columns:1fr;gap:18px}
+  .pf-mark{width:64px;font-size:1rem}
+  .pf-info{flex-direction:column}
+  .pf-info span+span::before{content:none}
+}
+/* I make: 경력 아래 밝은 영역 */
+.make{background:var(--light);color:var(--ink);color-scheme:light;padding-block:clamp(40px,5vw,70px) clamp(70px,9vw,120px);margin-block:-1px}   /* -1px: 위아래 영역과 사이 가는 틈 없애기 */
+.make .kw{margin-top:0}
 .jobs .job:last-child{border-bottom:0}
-.jobs{display:grid;border-top:1px solid var(--line-d)}
-.job{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line-d);transition:background .3s}
-.job:hover{background:linear-gradient(90deg,transparent,rgba(198,244,50,.05),transparent)}
+.jobs{display:grid;border-top:1px solid var(--line-l)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line-l);transition:background .3s}
+.job:hover{background:linear-gradient(90deg,transparent,rgba(198,244,50,.18),transparent)}
 .job .when{font-size:.9rem;color:var(--grey);font-variant-numeric:tabular-nums}
 .job h3{font-family:var(--kr);font-size:clamp(1.2rem,2vw,1.6rem);font-weight:700;letter-spacing:-.035em;word-break:keep-all}   /* 한글 단어 중간에서 줄바꿈 안 함 */
-.job p{font-family:var(--kr);color:#a6ab9d;font-size:.95rem;margin-top:6px}
-.job .rank{font-family:var(--kr);font-size:.85rem;font-weight:600;color:var(--lime);letter-spacing:0;margin-left:6px;vertical-align:.1em}   /* 직급 (회사명 오른쪽) */
-.job .k{font-family:var(--kr);font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--moss-2);color:var(--lime);white-space:nowrap}
+.job p{font-family:var(--kr);color:#5d6256;font-size:.95rem;margin-top:6px}
+.job .rank{font-family:var(--kr);font-size:.85rem;font-weight:600;color:#5c8a00;letter-spacing:0;margin-left:6px;vertical-align:.1em}   /* 직급 (회사명 오른쪽) */
+.job .k{font-family:var(--kr);font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--lime);color:var(--ink);white-space:nowrap}   /* 업무 태그: 라임 바탕 + 검은 글씨 */
 
 /* contact */
 .contact{background:var(--black);color:var(--white);padding-block:clamp(90px,11vw,150px) 0}   /* 블랙 배경 */
@@ -491,15 +522,17 @@ body.lb-open{overflow:hidden}
   .talk{margin-left:auto}
   .burger{display:block}
   .nav.menu-open{background:rgba(5,6,5,.96);border-bottom-color:rgba(255,255,255,.06)}
-  .nav.menu-open .menu{display:flex;flex-direction:column;gap:0;position:absolute;top:72px;left:0;right:0;padding:8px var(--pad) 24px;background:rgba(5,6,5,.96)}   /* 펼친 메뉴 */
-  .nav.menu-open .menu a{padding:16px 0;border-bottom:1px solid var(--line-d);font-size:1.15rem;opacity:1}
+  .nav.menu-open .menu{display:flex;flex-direction:column;gap:0;position:absolute;top:72px;left:0;right:0;padding:8px var(--pad) 24px;background:var(--black)}   /* 펼친 메뉴 (불투명: 뒤 글자가 비치지 않게) */
+  .nav.menu-open .menu a{display:block;padding:16px 0;font-size:1.15rem;opacity:1}
+  .nav.menu-open .m-item{padding:0;margin:0;border-bottom:1px solid var(--line-d)}   /* 1레벨마다 아래 줄 */
+  .nav.menu-open .m-sub{position:static;opacity:1;visibility:visible;transform:none;min-width:0;padding:0 0 12px 18px;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}   /* 2레벨: 펼친 채 들여쓰기 */
+  .nav.menu-open .m-sub a{padding:8px 0;font-size:1rem;opacity:1}
+  .nav.menu-open .m-item>a::after{content:none}   /* 모바일은 늘 펼쳐져 있어서 ▾ 없음 */
   .sv-head,.w-head,.ct{grid-template-columns:1fr}
   .job{grid-template-columns:1fr auto}
   .job .when{grid-column:1;grid-row:1}
   .job .k{grid-column:2;grid-row:1;align-self:center}   /* 태그를 날짜 줄 오른쪽으로 올림 */
   .job > div{grid-column:1/-1}   /* 회사명은 한 줄 전체 폭을 씀 */
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat:first-child{grid-column:1/-1}   /* 3칸일 때: 첫 칸(실무 경력)은 한 줄 전체, 나머지 둘은 아래 나란히 */
 }
 @media (max-width:760px){
   .case,.result{grid-template-columns:minmax(0,1fr);border-radius:24px}   /* 배너 사례·결과: 모바일은 한 줄로 */
@@ -531,8 +564,11 @@ body.lb-open{overflow:hidden}
 <header class="nav" id="nav">
   <div class="in">
     <a class="logo" href="#top" aria-label="HAN 처음으로"><img src="logo/han-logo-animated.svg" alt="HAN"></a>   <!-- 로고 (처음 열 때 한 번 움직임) -->
+    <!-- 메뉴. 하위메뉴를 다시 넣으려면 m-item 안에 <div class="m-sub"><a href="#섹션id">이름</a></div> 를 넣으면 돼요 (PC는 펼침, 모바일은 들여쓰기) -->
     <nav class="menu" id="menu" aria-label="섹션">
-      <a href="#about">About</a><a href="#career">Career</a><a href="#work">Work</a><a href="#contact">Contact</a>
+      <div class="m-item"><a href="#about">About</a></div>
+      <div class="m-item"><a href="#work">Work</a></div>
+      <div class="m-item"><a href="#contact">Contact</a></div>
     </nav>
     <a class="talk" href="#contact">LET'S WORK ↗</a>
     <button type="button" class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span></button>   <!-- 모바일 메뉴 버튼 (PC에서는 숨김) -->
@@ -543,7 +579,7 @@ body.lb-open{overflow:hidden}
   <section class="hero" aria-label="소개">
     <div class="hero-c in">
       <h1 class="rv m-blur">디자인하기 전에,<br><span class="lime">이유부터</span> 찾습니다<span class="dot">.</span></h1>
-      <p class="sub rv">상세페이지, 배너, 웹사이트까지 9년. 검색 데이터와 고객 반응을 먼저 보고, 회사에 이익되는 화면을 만들어 왔습니다.</p>
+      <p class="sub rv">상세페이지, 배너, 웹사이트까지. 검색 데이터와 고객 반응을 먼저 보고, 회사에 이익되는 화면을 만들어 왔습니다.</p>
       <div class="btns rv m-zoom">
         <a class="cta kr" href="#work">작업 보러 가기 <i>↗</i></a>
         <a class="ghost-btn kr" href="#contact">연락하기</a>
@@ -556,10 +592,40 @@ body.lb-open{overflow:hidden}
       <span class="eyebrow">About</span>
       <h2 id="h-ab">디자인만 하는 디자이너보다,<br><em>일이 굴러가게 만드는 디자이너.</em></h2>
     </div>
+  </section>
+
+  <section class="career" id="career" aria-labelledby="h-cr">
+    <div class="in">
+      <!-- 프로필: 이름·생년·학력. 글자만 고치면 돼요. -->
+      <div class="profile rv m-stag">
+        <div class="pf-mark" aria-hidden="true">HAN</div>
+        <div>
+          <p class="pf-name">한윤형</p>
+          <p class="pf-role">Web Designer</p>
+          <p class="pf-info"><span>1989년생 (남)</span><span>용인송담대학교 시각디자인과 · 시각디자인학 전공심화 졸업</span></p>
+          <p class="pf-mail"><a href="mailto:gksdbs12@naver.com">gksdbs12@naver.com</a></p>
+        </div>
+      </div>
+      <div class="sv-head rv m-stag">
+        <div><span class="eyebrow">Career</span><h2 id="h-cr">2015 — 2025</h2></div>
+      </div>
+      <div class="jobs rv m-stag">
+        <div class="job"><span class="when">2023.08 — 2025.06</span><div><h3>와이치디 <span class="rank">대표</span></h3><p>유튜브 채널 영상 컷 편집, 자막.</p></div><span class="k">영상</span></div>
+        <div class="job"><span class="when">2022.08 — 2023.07</span><div><h3>에프앤지컨설팅그룹 <span class="rank">프리랜서/실장</span></h3><p>웹사이트 디자인·퍼블리싱, 회사 브로슈어 제작.</p></div><span class="k">웹사이트</span></div>
+        <div class="job"><span class="when">2021.11 — 2022.07</span><div><h3>(주)모던아크 <span class="rank">프리랜서/팀원</span></h3><p>블록체인 NFT 프로젝트 웹사이트 제작.</p></div><span class="k">웹사이트</span></div>
+        <div class="job"><span class="when">2021.01 — 2021.06</span><div><h3><span style="white-space:nowrap">UX/UI디자인·</span>프론트엔드 교육과정 수료</h3><p>이젠컴퓨터아카데미</p></div><span class="k">웹사이트</span></div>
+        <div class="job"><span class="when">2020.05 — 2020.12</span><div><h3>(주)블루인터내셔널 <span class="rank">주임</span></h3><p>명품 브랜드 메인배너, 플랫폼 광고 이미지, 매장 POP와 현수막.</p></div><span class="k">배너</span></div>
+        <div class="job"><span class="when">2015.08 — 2020.02</span><div><h3>(주)상상투 <span class="rank">과장</span></h3><p>제품 상세페이지 제작, 카페24 자사몰 디자인·운영 관리.</p></div><span class="k">상세페이지</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- I make: 경력 아래, 밝은 바탕 -->
+  <section class="make" aria-label="할 수 있는 일">
     <!-- 할 수 있는 일: "I make ___" 슬롯 + 분야 보드
          업무를 바꾸려면 slot-list 의 span 과 아래 보드의 li 글자를 똑같이 맞춰요.
          data-cell 은 아래 보드의 몇 번째 칸(0~3)인지예요. -->
-    <div class="in kw" aria-label="할 수 있는 일">
+    <div class="in kw">
       <div class="slot rv m-blur" aria-live="polite">
         <span class="slot-fixed">I make</span>
         <span class="slot-win"><span class="slot-list" id="slot-list">
@@ -573,29 +639,6 @@ body.lb-open{overflow:hidden}
         <div class="cell" role="button" tabindex="0" aria-pressed="false"><h3>Banner</h3><ul><li>각종 플랫폼 메인배너</li><li>POP · 현수막</li></ul></div>
         <div class="cell" role="button" tabindex="0" aria-pressed="false"><h3>Website</h3><ul><li>웹사이트</li><li>HTML5 · CSS3</li></ul></div>
         <div class="cell" role="button" tabindex="0" aria-pressed="false"><h3>Video</h3><ul><li>유튜브 영상 편집</li></ul></div>
-      </div>
-    </div>
-    <div class="in">
-      <div class="stats rv m-stag">
-        <div class="stat"><b>8<small>년</small> 11<small>개월</small></b><span>실무 경력</span></div>
-        <div class="stat"><b>4<small>년</small> 7<small>개월</small></b><span>첫 회사 근속</span></div>
-        <div class="stat"><b>5<small>개</small></b><span>경험한 업종</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="career" id="career" aria-labelledby="h-cr">
-    <div class="in">
-      <div class="sv-head rv m-stag">
-        <div><span class="eyebrow">Career</span><h2 id="h-cr">2015 — 2025</h2></div>
-      </div>
-      <div class="jobs rv m-stag">
-        <div class="job"><span class="when">2023.08 — 2025.06</span><div><h3>와이치디 <span class="rank">대표</span></h3><p>유튜브 채널 영상 컷 편집, 자막.</p></div><span class="k">영상</span></div>
-        <div class="job"><span class="when">2022.08 — 2023.07</span><div><h3>에프앤지컨설팅그룹 <span class="rank">프리랜서/실장</span></h3><p>웹사이트 디자인·퍼블리싱, 회사 브로슈어 제작.</p></div><span class="k">웹사이트</span></div>
-        <div class="job"><span class="when">2021.11 — 2022.07</span><div><h3>(주)모던아크 <span class="rank">프리랜서/팀원</span></h3><p>블록체인 NFT 프로젝트 웹사이트 제작.</p></div><span class="k">웹사이트</span></div>
-        <div class="job"><span class="when">2021.01 — 2021.06</span><div><h3><span style="white-space:nowrap">UX/UI디자인·</span>프론트엔드 교육과정 수료</h3><p>이젠컴퓨터아카데미</p></div><span class="k">웹사이트</span></div>
-        <div class="job"><span class="when">2020.05 — 2020.12</span><div><h3>(주)블루인터내셔널 <span class="rank">주임</span></h3><p>명품 브랜드 메인배너, 플랫폼 광고 이미지, 매장 POP와 현수막.</p></div><span class="k">배너</span></div>
-        <div class="job"><span class="when">2015.08 — 2020.02</span><div><h3>(주)상상투 <span class="rank">과장</span></h3><p>제품 상세페이지 제작, 카페24 자사몰 디자인·운영 관리.</p></div><span class="k">상세페이지</span></div>
       </div>
     </div>
   </section>
@@ -671,19 +714,23 @@ body.lb-open{overflow:hidden}
         <div>
           <span class="tag">RESULT · 카카오톡 채널 메시지 배너</span>
           <h3>같은 시즌, 같은 채널.<br>배너 형식만 달랐습니다.</h3>
-          <!-- 문제점 인식 → 개선점 (문구는 여기서 바로 고치면 돼요) -->
-          <dl class="ctr-why">
-            <div><dt>문제점 인식</dt><dd>리스트형은 단순 크롭컷 사용과 문구가 많아 시선이 분산되고, 클릭률이 10~12%대에 머물렀습니다.</dd></div>
-            <div><dt>개선점</dt><dd>문구를 줄이고 브랜드 이미지를 크게 보여주는 이미지형으로 바꿔, 한눈에 브랜드가 보이게 했습니다.</dd></div>
-          </dl>
           <span class="big-num"><em>+30%</em></span>
           <p>개선 후 평균 클릭률 상승</p>
         </div>
         <div class="ctr">
-          <!-- 예시 배너: 리스트형 중 최저 / 이미지형 중 최고 -->
-          <div class="ctr-shots">
-            <figure><img src="images/blue/ctr-list-low.jpg" alt="와이드 리스트형 배너 예시" loading="lazy"><figcaption>리스트형 · 최저 클릭률 <b>10.52%</b></figcaption></figure>
-            <figure class="win"><img src="images/blue/ctr-image-high.jpg" alt="와이드 이미지형 배너 예시 (Moncler · Thom Browne)" loading="lazy"><figcaption>이미지형 · 최고 클릭률 <b>16.77%</b></figcaption></figure>
+          <!-- 비교: [리스트형 예시 + 문제점 인식] → [이미지형 예시 + 개선점] (문구는 여기서 바로 고치면 돼요) -->
+          <div class="ctr-compare">
+            <figure class="ctr-step">
+              <img src="images/blue/ctr-list-low.jpg" alt="와이드 리스트형 배너 예시" loading="lazy">
+              <figcaption>리스트형 · 최저 클릭률 <b>10.52%</b></figcaption>
+              <dl><dt>문제점 인식</dt><dd>리스트형은 단순 크롭컷 사용과 문구가 많아 시선이 분산되고, 클릭률이 10~12%대에 머물렀습니다.</dd></dl>
+            </figure>
+            <span class="pick-arrow ctr-arrow" aria-hidden="true">→</span>
+            <figure class="ctr-step win">
+              <img src="images/blue/ctr-image-high.jpg" alt="와이드 이미지형 배너 예시 (Moncler · Thom Browne)" loading="lazy">
+              <figcaption>이미지형 · 최고 클릭률 <b>16.77%</b></figcaption>
+              <dl><dt>개선점</dt><dd>문구를 줄이고 브랜드 이미지를 크게 보여주는 이미지형으로 바꿔, 한눈에 브랜드가 보이게 했습니다.</dd></dl>
+            </figure>
           </div>
           <div class="ctr-row"><strong>와이드 리스트형<small>평균 발송 7,820건 · 평균 클릭 887건</small></strong><b>11.35%</b><span class="ctr-track"><i style="--w:71%"></i></span></div>
           <div class="ctr-row win"><strong>와이드 이미지형<small>평균 발송 8,003건 · 평균 클릭 1,183건</small></strong><b>14.80%</b><span class="ctr-track"><i style="--w:93%"></i></span></div>
@@ -865,7 +912,7 @@ document.documentElement.classList.add('js');
   var nav=document.getElementById('nav'), btn=document.getElementById('burger');
   function set(open){ nav.classList.toggle('menu-open',open); btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기'); }
   btn.addEventListener('click',function(){ set(!nav.classList.contains('menu-open')); });
-  document.querySelectorAll('#menu a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  document.querySelectorAll('#menu a').forEach(function(a){ a.addEventListener('click',function(){ set(false); a.blur(); }); });   /* blur: PC에서 누른 뒤 2레벨이 열린 채 남지 않게 */
 })();
 
 (function(){
