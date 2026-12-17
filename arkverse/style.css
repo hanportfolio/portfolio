@@ -150,27 +150,7 @@ ul, ol {
 .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
 
 
-/* ---------- 공통: 카드 ---------- */
-.card {
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 36px 30px;
-  transition: 0.4s;
-}
-
-.card-icon {
-  width: 64px;
-  margin-bottom: 24px;
-  transition: 0.4s;
-}
-
-.card h4 {
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-
-/* 카드 소제목 (작은 파란 글씨) - 미션 박스에도 같이 써요 */
+/* ---------- 공통: 소제목 (작은 민트 대문자) - 구성요소·미션에 같이 써요 ---------- */
 .card-sub {
   color: var(--point-2) !important;
   font-size: 13px !important;
@@ -184,37 +164,44 @@ ul, ol {
   margin: 6px 0 0;
 }
 
-.card p {
+
+/* ---------- 3. About: 구성요소 (박스 없이 2줄 목록) ---------- */
+.comp-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 60px;
+}
+
+/* 한 항목: 아이콘 왼쪽, 글 오른쪽, 아래 얇은 선 */
+.comp {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  column-gap: 24px;
+  align-content: start;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.comp-icon {
+  grid-row: 1 / 4;      /* 아이콘이 제목·소제목·설명 세 줄 높이를 차지 */
+  width: 52px;
+  transition: 0.4s;
+}
+
+.comp h4 {
+  font-size: 20px;
+  margin-bottom: 2px;
+  transition: 0.3s;
+}
+
+.comp p {
   color: var(--gray);
   font-size: 15px;
 }
 
-/* 카드 마우스오버: 위로 뜨고 테두리 파랗게, 아이콘 커짐 */
-.card:hover {
-  transform: translateY(-10px);
-  border-color: var(--point);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-}
-
-.card:hover .card-icon {
-  transform: scale(1.15) rotate(-6deg);
-}
-
-/* 배경 사진 위에 올리는 반투명 카드 */
-.card-glass {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  text-align: center;
-}
-
-.card-glass .card-icon {
-  margin: 0 auto 20px;
-  width: 56px;
-}
-
-.card-glass p {
-  color: var(--white);
-}
+/* 마우스오버: 제목 파랗게, 아이콘 살짝 기울기 */
+.comp:hover h4 { color: var(--point); }
+.comp:hover .comp-icon { transform: scale(1.1) rotate(-6deg); }
 
 
 /* ---------- 1. 헤더 ---------- */
@@ -512,44 +499,93 @@ ul, ol {
 
 
 /* ---------- 5. Token ---------- */
-.token-box {
-  padding: 40px;
-  border-radius: var(--radius);
+/* 두 토큰을 판 하나에 반반. 칸 사이 1px 틈으로 뒤 배경색이 보여서 가는 선처럼 보여요 */
+.token-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.15);   /* 가운데 선 색 */
   border: 1px solid var(--line);
-  background: linear-gradient(135deg, rgba(42, 168, 255, 0.2), rgba(54, 224, 200, 0.05));
-  transition: 0.4s;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.token-box {
+  padding: 44px;
+  background: rgba(6, 18, 29, 0.75);
 }
 
 .token-box h3 {
-  font-size: 40px;
+  font-size: 52px;
   font-weight: 800;
+  line-height: 1.2;
   margin-bottom: 8px;
+  color: var(--point);
+}
+
+.token-box + .token-box h3 {
+  color: var(--point-2);                    /* 두 번째 토큰은 민트 */
 }
 
 .token-box p {
   color: var(--gray);
 }
 
-.token-box:hover {
-  transform: translateY(-8px);
-  border-color: var(--point-2);
+/* 토큰 사용처: 박스 없이 아이콘 + 글 (가운데 정렬) */
+.token-use { row-gap: 36px; }   /* 두 줄로 나뉠 때 위아래 간격 */
+
+.use {
+  text-align: center;
+}
+
+.use img {
+  width: 48px;
+  margin: 0 auto 14px;
+  transition: 0.4s;
+}
+
+.use p {
+  font-size: 15px;
+}
+
+.use:hover img {
+  transform: translateY(-6px);
 }
 
 
 /* ---------- 6. Roadmap ---------- */
+/* 세로 타임라인 3묶음 (1~4 / 5~8 / 9~12). 한 묶음에 4단계씩 위→아래로 채워져요.
+   단계 수가 바뀌면 repeat(4, auto)의 4를 한 묶음에 넣을 개수로 바꾸면 돼요. */
 .roadmap {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: 0 48px;
 }
 
 .roadmap li {
-  padding: 26px 24px;
-  min-height: 140px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--line);
+  position: relative;
+  padding: 0 0 30px 30px;
+  border-left: 2px solid rgba(255, 255, 255, 0.2);   /* 세로 줄 */
   font-weight: 500;
+}
+
+.roadmap li:nth-child(4n) {
+  padding-bottom: 0;                        /* 묶음 마지막 단계는 아래 여백 없음 */
+}
+
+/* 줄 위의 동그라미 점 */
+.roadmap li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--point-2);
   transition: 0.3s;
 }
 
@@ -558,18 +594,13 @@ ul, ol {
   color: var(--point-2);
   font-size: 13px;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
-/* 로드맵 마우스오버: 파란 배경으로 채워짐 */
-.roadmap li:hover {
-  background: var(--point);
-  border-color: var(--point);
-  transform: translateY(-6px);
-}
-
-.roadmap li:hover span {
-  color: var(--white);
+/* 마우스오버·마지막 단계: 점이 민트로 채워져요 */
+.roadmap li:hover::before,
+.roadmap li:last-child::before {
+  background: var(--point-2);
 }
 
 
@@ -728,7 +759,7 @@ ul, ol {
   }
   .header.menu-open .menu a { padding: 15px 0; font-size: 17px; color: var(--white); border-bottom: 1px solid var(--line); }
   .header.menu-open .menu a::after { display: none; }
-  .grid-4, .roadmap { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .grid-5 { grid-template-columns: repeat(3, 1fr); }
   .title { font-size: 40px; }
   .hero-title { font-size: 48px; }
@@ -755,7 +786,14 @@ ul, ol {
   .gallery-banner img { height: 200px; }
   .gallery-text { left: 20px; right: 20px; bottom: 20px; font-size: 18px; line-height: 1.35; }   /* 좌우 여백 20px: 글자가 카드 끝에 닿지 않게 */
   .section-bg { background-attachment: scroll; }  /* 모바일은 배경 고정 끄기 */
-  .card { padding: 26px 18px; }
+  .comp-list { grid-template-columns: 1fr; }
+  .token-panel { grid-template-columns: 1fr; }
+  .token-box { padding: 32px 26px; }
+  .token-box h3 { font-size: 44px; }
+  /* 로드맵: 한 줄로 1~12 */
+  .roadmap { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  .roadmap li:nth-child(4n) { padding-bottom: 30px; }
+  .roadmap li:last-child { padding-bottom: 0; }
   .grid-4 { gap: 14px; }
 
   /* NFT 8개: 옆으로 밀어서 넘기는 슬라이드 (양옆 이미지가 살짝 보이게) */
@@ -823,35 +861,6 @@ ul, ol {
 }
 
 
-
-/* ===================================================
-   로드맵 지그재그 + 단계 사이 화살표
-   순서대로 따라가도록 줄마다 방향이 바뀌어요 (1→4, 8←5, 9→12 …).
-   칸 위치와 화살표 방향(data-arrow)은 index.html 맨 아래 script가 자동으로 정해요.
-   화살표는 두 칸 사이 틈에 놓여 양쪽 칸에 살짝 겹쳐요.
-   =================================================== */
-.roadmap li { position: relative; }
-
-.roadmap li[data-arrow]::after {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--bg);                      /* 배경색으로 칸 테두리를 살짝 가려요 */
-  border: 1px solid rgba(54, 224, 200, 0.35);  /* 옅은 민트 테두리 */
-  color: var(--point-2);
-  font-size: 13px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  z-index: 2;
-  opacity: 0.85;
-  pointer-events: none;
-}
-/* 위치: 틈(18px)의 절반 9px + 동그라미 절반 14px = 23px */
-.roadmap li[data-arrow="right"]::after { content: "→"; top: 50%; right: -23px; margin-top: -14px; }
-.roadmap li[data-arrow="left"]::after  { content: "←"; top: 50%; left: -23px;  margin-top: -14px; }
-.roadmap li[data-arrow="down"]::after  { content: "↓"; bottom: -23px; left: 50%; margin-left: -14px; }
 
 
 /* 강조 글자: 포인트 색 (메인 제목의 Metaverse) */
