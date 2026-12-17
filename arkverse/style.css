@@ -645,6 +645,11 @@ ul, ol {
   border-color: var(--point);
 }
 
+/* 어드바이저 사진: 흰 배경 */
+.advisors .member img {
+  background: var(--white);
+}
+
 
 /* ---------- 8. FAQ ---------- */
 .faq {
