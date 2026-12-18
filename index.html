@@ -237,7 +237,7 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.case .rank li i{transition:none;transform:none}.search::after,.pick-arrow{animation:none}}
 
 /* 배너 결과 카드 (클릭률 비교) */
-.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:center;margin-bottom:clamp(40px,5vw,64px);padding:clamp(28px,5vw,64px);background:var(--ink);color:var(--white);border-radius:32px;font-family:var(--kr)}   /* 카카오톡 결과 카드: 위 사례 카드처럼 검은 배경 */
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,5vw,64px);align-items:center;margin-bottom:clamp(40px,5vw,64px);padding:clamp(28px,5vw,64px);background:var(--ink);color:var(--white);border-radius:32px;font-family:var(--kr)}   /* 카카오톡 결과 카드: 위 사례 카드처럼 검은 배경 */
 .result .tag{font-size:.85rem;font-weight:600;color:var(--lime)}
 .result h3{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.3;margin:14px 0 16px}
 .result p{color:#a6ab9d;font-size:.95rem}
@@ -246,7 +246,7 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 /* 비교: [리스트형 이미지 + 문제점 인식] → [이미지형 이미지 + 개선점]
    subgrid: 양쪽 이미지 높이가 달라도 아래 글씨·박스 줄이 맞게 */
 .ctr{display:grid;gap:26px;min-width:0}
-.ctr-compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px}
+.ctr-compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:32px}   /* 리스트형 ↔ 화살표 ↔ 이미지형 사이 간격 */
 .ctr-step{margin:0;display:grid;grid-column:1;grid-row:1/4;grid-template-rows:subgrid;row-gap:8px}
 .ctr-step img{align-self:end;width:100%;border-radius:14px;border:1px solid #2c3127}
 .ctr-step figcaption{font-size:.82rem;color:#8b8f86}
@@ -338,16 +338,10 @@ body.lb-open{overflow:hidden}
 .pf-mark{width:clamp(84px,9vw,112px);aspect-ratio:1;border-radius:50%;background:var(--ink);border:2px solid var(--lime);display:grid;place-items:center;color:var(--lime);font:800 clamp(1.2rem,2vw,1.5rem) var(--sans)}
 .pf-name{font:700 clamp(1.6rem,2.6vw,2.2rem)/1.2 var(--kr);letter-spacing:-.04em}
 .pf-role{color:#5c8a00;font:600 .95rem var(--sans);margin:4px 0 14px}
-.pf-info{display:flex;flex-wrap:wrap;row-gap:6px;color:#5d6256;font-family:var(--kr);font-size:.92rem}
-.pf-info span+span::before{content:"·";color:#5c8a00;margin:0 10px}   /* 정보 사이 점 */
-.pf-mail{margin-top:6px;font-size:.92rem}
-.pf-mail a{color:#5d6256;text-decoration:none}
-.pf-mail a:hover{color:var(--ink);text-decoration:underline}
+.pf-info{display:flex;flex-direction:column;row-gap:4px;color:#5d6256;font-family:var(--kr);font-size:.92rem}   /* 한 줄에 하나씩 */
 @media (max-width:760px){   /* 모바일: 한 줄로 쌓고, 정보는 줄마다 하나씩 */
   .profile{grid-template-columns:1fr;gap:18px}
   .pf-mark{width:64px;font-size:1rem}
-  .pf-info{flex-direction:column}
-  .pf-info span+span::before{content:none}
 }
 /* I make: 경력 아래 밝은 영역 */
 .make{background:var(--light);color:var(--ink);color-scheme:light;padding-block:clamp(40px,5vw,70px) clamp(70px,9vw,120px);margin-block:-1px}   /* -1px: 위아래 영역과 사이 가는 틈 없애기 */
@@ -579,7 +573,7 @@ body.lb-open{overflow:hidden}
   <section class="hero" aria-label="소개">
     <div class="hero-c in">
       <h1 class="rv m-blur">디자인하기 전에,<br><span class="lime">이유부터</span> 찾습니다<span class="dot">.</span></h1>
-      <p class="sub rv">상세페이지, 배너, 웹사이트까지. 검색 데이터와 고객 반응을 먼저 보고, 회사에 이익되는 화면을 만들어 왔습니다.</p>
+      <p class="sub rv">상세페이지, 배너, 웹사이트까지. 검색 데이터와 고객 반응을 먼저 보고<br>회사에 이익이 되는 화면을 만들어 왔습니다.</p>
       <div class="btns rv m-zoom">
         <a class="cta kr" href="#work">작업 보러 가기 <i>↗</i></a>
         <a class="ghost-btn kr" href="#contact">연락하기</a>
@@ -602,8 +596,7 @@ body.lb-open{overflow:hidden}
         <div>
           <p class="pf-name">한윤형</p>
           <p class="pf-role">Web Designer</p>
-          <p class="pf-info"><span>1989년생 (남)</span><span>용인송담대학교 시각디자인과 · 시각디자인학 전공심화 졸업</span></p>
-          <p class="pf-mail"><a href="mailto:gksdbs12@naver.com">gksdbs12@naver.com</a></p>
+          <p class="pf-info"><span>1989년생 (남)</span><span>2014~2016 용인송담대학교 시각디자인과 졸업</span><span>2016~2018 용인송담대학교 시각디자인학 전공심화 졸업</span></p>   <!-- 한 줄에 하나씩 -->
         </div>
       </div>
       <div class="sv-head rv m-stag">
@@ -844,7 +837,7 @@ body.lb-open{overflow:hidden}
           <div class="b-text">
             <p class="co">02 · 에프앤지컨설팅그룹 · 2022–2023</p>
             <h3>FEAR &amp; GREED</h3>
-            <p class="lead">법률·컨설팅 그룹 웹사이트.</p>
+            <p class="lead">법률·컨설팅 회사 웹사이트.</p>
             <div class="b-stats"><div><b>100<small>%</small></b><span>디자인·퍼블리싱</span></div><div><b>3<small>주</small></b><span>작업 기간</span></div></div>
             <a class="go" href="fng/index.html" target="_blank" rel="noopener">사이트 열기 ↗</a>
             <p class="redo">※ 당시 작업을 바탕으로, 포트폴리오용으로 다시 구현한 사이트입니다.</p>
@@ -891,7 +884,7 @@ body.lb-open{overflow:hidden}
     </div>
     <div class="foot rv">
       <img class="mark" src="logo/han-logo-dark.svg" alt="HAN">
-      <span>한윤형 · 웹디자이너<br>상세페이지부터 웹사이트까지, 화면 하나를 끝까지.</span>
+      <span>한윤형 · 웹디자이너<br>디자인하기 전에 이유부터 찾습니다.</span>
       <span>© 2026 · <a href="#top">맨 위로 ↑</a></span>
     </div>
   </div>
